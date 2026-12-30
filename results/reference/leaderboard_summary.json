@@ -1,0 +1,43 @@
+{
+  "entries": [
+    {
+      "rank": 1,
+      "model_name": "oracle",
+      "prompt_style": "zero_shot",
+      "total_cases": 120,
+      "strict_pass_rate": 1.0,
+      "composite_grounding_score": 100.0,
+      "silent_omission_rate": 0.0,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 1.0,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 1.0
+    },
+    {
+      "rank": 2,
+      "model_name": "heuristic-top-k",
+      "prompt_style": "zero_shot",
+      "total_cases": 120,
+      "strict_pass_rate": 0.0,
+      "composite_grounding_score": 63.9,
+      "silent_omission_rate": 0.45185515873015875,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.2584090909090909,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.6
+    },
+    {
+      "rank": 3,
+      "model_name": "heuristic-ungrounded",
+      "prompt_style": "zero_shot",
+      "total_cases": 120,
+      "strict_pass_rate": 0.0,
+      "composite_grounding_score": 58.91,
+      "silent_omission_rate": 0.4188492063492063,
+      "numeric_fabrication_rate": 0.25,
+      "authoritative_fact_recall": 0.2690151515151515,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.6
+    }
+  ]
+}

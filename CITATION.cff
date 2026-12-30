@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use EduGround-Bench in research or educational products, please cite this software release."
+type: software
+title: "EduGround-Bench: A Deterministic Benchmark for Auditing Numeric Fabrication and Silent Omission in Educational LLMs"
+version: "0.1.0"
+date-released: "2026-12-30"
+license: MIT
+authors:
+  - family-names: "Conceição"
+    given-names: "Luiz Gabriel B. da"
+    affiliation: "Federal University of Pará (UFPA)"
+keywords:
+  - learning-analytics
+  - ai-in-education
+  - llm-evaluation
+  - hallucination
+  - grounding
+  - benchmark
+abstract: "EduGround-Bench is an open, deterministic benchmark for auditing numeric fabrication, silent omission, aggregation drift, misconception blindness, and multi-constraint reasoning failures in large language model responses to educational analytics queries. It contains 120 synthetic classroom cases organized across five trap categories and three difficulty levels, a dependency-free rule-based evaluator, reproducible baselines, and an offline static leaderboard."

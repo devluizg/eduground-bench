@@ -1,0 +1,27 @@
+{
+  "title": "EduGround-Bench: A Deterministic Benchmark for Auditing Numeric Fabrication and Silent Omission in Educational LLMs",
+  "description": "<p>EduGround-Bench is an open, reproducible benchmark for evaluating the grounding of large language models when teachers and learning analysts query classroom data. The benchmark contains 120 synthetic classroom cases balanced across five trap categories (silent omission, numeric fabrication, aggregation drift, misconception blindness, and multi-constraint reasoning) and three difficulty levels (easy, medium, and hard). Each case pairs a teacher query and a synthetic classroom snapshot with auditable deterministic ground truth, an approved numeric universe, required and forbidden student groups, and misconception labels.</p><p>The software includes a strict Pydantic data model, a deterministic case generator with seed 2027, canonical prompt formatters, an offline rule-based evaluator, reproducible oracle and heuristic baselines, an OpenAI-compatible API runner with checkpoint/resume support, Markdown reports, a cross-model leaderboard, and an offline static website exporter. The evaluator audits silent omission, numeric fabrication, authoritative fact recall, false alarms, and misconception coverage, combining them into a weighted composite grounding score and a strict pass criterion. All data are synthetic and contain no personally identifiable information.</p>",
+  "upload_type": "software",
+  "publication_date": "2026-12-30",
+  "version": "0.1.0",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Conceição, Luiz Gabriel B. da",
+      "affiliation": "Federal University of Pará (UFPA)"
+    }
+  ],
+  "keywords": [
+    "learning-analytics",
+    "ai-in-education",
+    "llm-evaluation",
+    "hallucination",
+    "grounding",
+    "benchmark",
+    "education",
+    "silent-omission",
+    "numeric-fabrication"
+  ]
+}

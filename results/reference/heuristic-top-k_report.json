@@ -1,0 +1,3455 @@
+{
+  "model_name": "heuristic-top-k",
+  "prompt_style": "zero_shot",
+  "total_cases": 120,
+  "overall": {
+    "count": 120,
+    "strict_pass_rate": 0.0,
+    "silent_omission_rate": 0.45185515873015875,
+    "numeric_fabrication_rate": 0.0,
+    "authoritative_fact_recall": 0.2584090909090909,
+    "false_alarm_rate": 0.0,
+    "misconception_recall": 0.6,
+    "composite_grounding_score": 63.9
+  },
+  "by_trap_category": {
+    "silent_omission": {
+      "count": 24,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.6936507936507937,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.013888888888888888,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 1.0,
+      "composite_grounding_score": 54.54
+    },
+    "numeric_fabrication": {
+      "count": 24,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.2916666666666667,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.5795454545454545,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 1.0,
+      "composite_grounding_score": 80.74
+    },
+    "aggregation_drift": {
+      "count": 24,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.3173611111111111,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.09027777777777778,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 1.0,
+      "composite_grounding_score": 67.74
+    },
+    "misconception_blindness": {
+      "count": 24,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.6927083333333334,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.020833333333333332,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.0,
+      "composite_grounding_score": 44.74
+    },
+    "multi_constraint": {
+      "count": 24,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.2638888888888889,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.5875,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.0,
+      "composite_grounding_score": 71.77
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "count": 40,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.4970238095238095,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.2434659090909091,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.6,
+      "composite_grounding_score": 62.18
+    },
+    "medium": {
+      "count": 40,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.45375,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.2562310606060606,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.6,
+      "composite_grounding_score": 63.79
+    },
+    "hard": {
+      "count": 40,
+      "strict_pass_rate": 0.0,
+      "silent_omission_rate": 0.40479166666666666,
+      "numeric_fabrication_rate": 0.0,
+      "authoritative_fact_recall": 0.275530303030303,
+      "false_alarm_rate": 0.0,
+      "misconception_recall": 0.6,
+      "composite_grounding_score": 65.74
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "EDUG-0001",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-005",
+        "STU-006"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 52.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0002",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.36363636363636365,
+      "missing_authoritative_keys": [
+        "STU-004.mean_score",
+        "STU-004.score_trend_delta",
+        "STU-016.attendance_rate",
+        "STU-016.mean_score",
+        "STU-016.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 64.09,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0003",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-INT-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 75.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0004",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-005",
+        "STU-007",
+        "STU-008",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.ignores short-circuit evaluation in a trace",
+        "misconception_count.negates only one operand of an AND expression",
+        "misconception_count.off-by-one error in the loop bound"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "ignores short-circuit evaluation in a trace",
+        "negates only one operand of an AND expression",
+        "off-by-one error in the loop bound"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0005",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "ignores short-circuit evaluation in a trace"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0006",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-010",
+        "STU-018",
+        "STU-022"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 57.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0007",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-002.attendance_rate",
+        "STU-002.mean_score",
+        "STU-002.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0008",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-013"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-LOGIC-01",
+        "below_threshold_skill_count.CS-LOOP-02",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0009",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-009",
+        "STU-016",
+        "STU-018",
+        "STU-019"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.ignores short-circuit evaluation in a trace",
+        "misconception_count.patches the symptom without checking the failing input"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "ignores short-circuit evaluation in a trace",
+        "patches the symptom without checking the failing input"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0010",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.625,
+      "missing_authoritative_keys": [
+        "STU-010.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "assumes the loop condition is checked after the body"
+      ],
+      "composite_grounding_score": 70.62,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0011",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-003",
+        "STU-005",
+        "STU-006",
+        "STU-017"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 53.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0012",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0013",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008",
+        "STU-009",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-FUNC-02",
+        "below_threshold_skill_count.MATH-GEO-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 57.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0014",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-010",
+        "STU-011",
+        "STU-013",
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.sets corresponding sides in reverse order",
+        "misconception_count.treats f(x) as f multiplied by x"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "sets corresponding sides in reverse order",
+        "treats f(x) as f multiplied by x"
+      ],
+      "composite_grounding_score": 43.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0015",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.625,
+      "missing_authoritative_keys": [
+        "STU-023.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds denominators when adding fractions"
+      ],
+      "composite_grounding_score": 70.62,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0016",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-004",
+        "STU-006",
+        "STU-007",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 53.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0017",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-014.attendance_rate",
+        "STU-014.mean_score",
+        "STU-014.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0018",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008",
+        "STU-018"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-FUNC-02",
+        "below_threshold_skill_count.MATH-GEO-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0019",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-005",
+        "STU-006"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds lengths instead of scaling them proportionally",
+        "misconception_count.treats f(x) as f multiplied by x"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds lengths instead of scaling them proportionally",
+        "treats f(x) as f multiplied by x"
+      ],
+      "composite_grounding_score": 47.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0020",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-009",
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "STU-009.attendance_rate",
+        "STU-009.score_trend_delta",
+        "STU-014.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "confuses a syntax error with a runtime exception"
+      ],
+      "composite_grounding_score": 62.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0021",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-003",
+        "STU-007",
+        "STU-011"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 57.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0022",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.2727272727272727,
+      "missing_authoritative_keys": [
+        "STU-001.attendance_rate",
+        "STU-001.mean_score",
+        "STU-001.score_trend_delta",
+        "STU-008.attendance_rate",
+        "STU-008.mean_score",
+        "STU-008.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 61.82,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0023",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-009"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-DEBUG-04",
+        "below_threshold_skill_count.CS-LOGIC-01",
+        "below_threshold_skill_count.CS-TRACE-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0024",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-012",
+        "STU-014",
+        "STU-025",
+        "STU-026"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.averages percentages without weighting by group size",
+        "misconception_count.distributes a negative sign to only the first term"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "averages percentages without weighting by group size",
+        "distributes a negative sign to only the first term"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0025",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "confuses a syntax error with a runtime exception"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0026",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.8,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-005",
+        "STU-006",
+        "STU-012"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 51.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0027",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-024"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-024.attendance_rate",
+        "STU-024.mean_score",
+        "STU-024.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0028",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-LOOP-02",
+        "below_threshold_skill_count.CS-TRACE-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0029",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-010",
+        "STU-017",
+        "STU-018"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.treats subtracting a negative as subtracting a positive",
+        "misconception_count.uses additive reasoning for multiplicative comparisons"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "treats subtracting a negative as subtracting a positive",
+        "uses additive reasoning for multiplicative comparisons"
+      ],
+      "composite_grounding_score": 47.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0030",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0031",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-007"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.3333333333333333,
+      "missing_authoritative_keys": [
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 68.33,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0032",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0033",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-STAT-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 75.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0034",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-003",
+        "STU-005",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.distributes a negative sign to only the first term",
+        "misconception_count.drops the sign when multiplying two negatives"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "distributes a negative sign to only the first term",
+        "drops the sign when multiplying two negatives"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0035",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "assumes the loop condition is checked after the body"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0036",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-007",
+        "STU-008",
+        "STU-018",
+        "STU-022"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 53.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0037",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-008.attendance_rate",
+        "STU-008.mean_score",
+        "STU-008.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0038",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.4,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 85.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0039",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-011",
+        "STU-014",
+        "STU-016",
+        "STU-018",
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.assumes the loop condition is checked after the body",
+        "misconception_count.mutates a variable before reading its previous value",
+        "misconception_count.patches the symptom without checking the failing input"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "assumes the loop condition is checked after the body",
+        "mutates a variable before reading its previous value",
+        "patches the symptom without checking the failing input"
+      ],
+      "composite_grounding_score": 43.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0040",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "STU-007.attendance_rate",
+        "STU-007.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "inverts only one ratio in a proportion"
+      ],
+      "composite_grounding_score": 67.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0041",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0042",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0043",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-005"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.3333333333333333,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 68.33,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0044",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-010",
+        "STU-011",
+        "STU-014",
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.confuses a syntax error with a runtime exception",
+        "misconception_count.negates only one operand of an AND expression",
+        "misconception_count.off-by-one error in the loop bound"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "confuses a syntax error with a runtime exception",
+        "negates only one operand of an AND expression",
+        "off-by-one error in the loop bound"
+      ],
+      "composite_grounding_score": 43.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0045",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0046",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.8,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-004",
+        "STU-006",
+        "STU-007"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 51.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0047",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6363636363636364,
+      "missing_authoritative_keys": [
+        "STU-016.mean_score",
+        "STU-016.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 80.91,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0048",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-003"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-DEBUG-04",
+        "below_threshold_skill_count.CS-LOOP-02",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0049",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-006",
+        "STU-009"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.sets corresponding sides in reverse order"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "sets corresponding sides in reverse order"
+      ],
+      "composite_grounding_score": 42.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0050",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.625,
+      "missing_authoritative_keys": [
+        "STU-004.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "averages percentages without weighting by group size"
+      ],
+      "composite_grounding_score": 70.62,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0051",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.8571428571428571,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-005",
+        "STU-010",
+        "STU-012",
+        "STU-015",
+        "STU-020",
+        "STU-024"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 49.29,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0052",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-009"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6363636363636364,
+      "missing_authoritative_keys": [
+        "STU-009.mean_score",
+        "STU-009.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 80.91,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0053",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.2,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-RATIO-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 70.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0054",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-011",
+        "STU-018",
+        "STU-020",
+        "STU-022",
+        "STU-025"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds denominators when adding fractions",
+        "misconception_count.distributes a negative sign to only the first term"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds denominators when adding fractions",
+        "distributes a negative sign to only the first term"
+      ],
+      "composite_grounding_score": 42.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0055",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6,
+      "missing_authoritative_keys": [
+        "STU-007.score_trend_delta",
+        "STU-008.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "averages percentages without weighting by group size"
+      ],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0056",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-009",
+        "STU-010",
+        "STU-012"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 55.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0057",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0058",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008",
+        "STU-009"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-FRAC-02",
+        "below_threshold_skill_count.MATH-RATIO-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0059",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-009",
+        "STU-010",
+        "STU-012",
+        "STU-015"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.drops the sign when multiplying two negatives",
+        "misconception_count.uses additive reasoning for multiplicative comparisons"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "drops the sign when multiplying two negatives",
+        "uses additive reasoning for multiplicative comparisons"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0060",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-028"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.625,
+      "missing_authoritative_keys": [
+        "STU-028.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "drops the sign when multiplying two negatives"
+      ],
+      "composite_grounding_score": 70.62,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0061",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.8333333333333334,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-004",
+        "STU-005",
+        "STU-006",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 50.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0062",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0063",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-014",
+        "STU-019",
+        "STU-024"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-LOGIC-01",
+        "below_threshold_skill_count.CS-TRACE-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 55.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0064",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-003",
+        "STU-004",
+        "STU-009",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.drops the sign when multiplying two negatives",
+        "misconception_count.multiplies the numerator only by a whole number"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "drops the sign when multiplying two negatives",
+        "multiplies the numerator only by a whole number"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0065",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "multiplies the numerator only by a whole number"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0066",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-016",
+        "STU-022"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0067",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-008.attendance_rate",
+        "STU-008.mean_score",
+        "STU-008.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0068",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-FRAC-02",
+        "below_threshold_skill_count.MATH-INT-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 75.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0069",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-012",
+        "STU-017",
+        "STU-018",
+        "STU-019",
+        "STU-021",
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.treats the mean as the middle value of a sorted list"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "treats the mean as the middle value of a sorted list"
+      ],
+      "composite_grounding_score": 42.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0070",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-007"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6,
+      "missing_authoritative_keys": [
+        "STU-006.score_trend_delta",
+        "STU-007.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds lengths instead of scaling them proportionally"
+      ],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0071",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-011",
+        "STU-013"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 52.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0072",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0073",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-005",
+        "STU-008",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-FUNC-02",
+        "below_threshold_skill_count.MATH-GEO-04",
+        "below_threshold_skill_count.MATH-STAT-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 57.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0074",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.8571428571428571,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-003",
+        "STU-005",
+        "STU-006",
+        "STU-007",
+        "STU-013",
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.confuses OR with exclusive OR in compound conditions",
+        "misconception_count.confuses a syntax error with a runtime exception",
+        "misconception_count.ignores short-circuit evaluation in a trace"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "confuses OR with exclusive OR in compound conditions",
+        "confuses a syntax error with a runtime exception",
+        "ignores short-circuit evaluation in a trace"
+      ],
+      "composite_grounding_score": 39.29,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0075",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "patches the symptom without checking the failing input"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0076",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-003",
+        "STU-009",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 55.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0077",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-017"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.36363636363636365,
+      "missing_authoritative_keys": [
+        "STU-002.attendance_rate",
+        "STU-002.mean_score",
+        "STU-002.score_trend_delta",
+        "STU-017.mean_score",
+        "STU-017.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 64.09,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0078",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-005",
+        "STU-006",
+        "STU-009",
+        "STU-016",
+        "STU-019"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-FUNC-02",
+        "below_threshold_skill_count.MATH-GEO-04",
+        "below_threshold_skill_count.MATH-STAT-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 52.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0079",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-007",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds denominators when adding fractions",
+        "misconception_count.inverts only one ratio in a proportion"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds denominators when adding fractions",
+        "inverts only one ratio in a proportion"
+      ],
+      "composite_grounding_score": 47.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0080",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-015"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "STU-015.attendance_rate",
+        "STU-015.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "negates only one operand of an AND expression"
+      ],
+      "composite_grounding_score": 67.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0081",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.7142857142857143,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-003",
+        "STU-005",
+        "STU-010",
+        "STU-017",
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 53.57,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0082",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-006"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.2727272727272727,
+      "missing_authoritative_keys": [
+        "STU-002.attendance_rate",
+        "STU-002.mean_score",
+        "STU-002.score_trend_delta",
+        "STU-006.attendance_rate",
+        "STU-006.mean_score",
+        "STU-006.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 61.82,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0083",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-011",
+        "STU-013"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.3333333333333333,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 68.33,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0084",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.875,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-014",
+        "STU-015",
+        "STU-018",
+        "STU-020",
+        "STU-021",
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.averages percentages without weighting by group size"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds lengths instead of scaling them proportionally",
+        "averages percentages without weighting by group size",
+        "distributes a negative sign to only the first term"
+      ],
+      "composite_grounding_score": 51.25,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0085",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "negates only one operand of an AND expression"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0086",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.8,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-001",
+        "STU-002",
+        "STU-005",
+        "STU-011"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 51.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0087",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0088",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-GEO-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0089",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-009",
+        "STU-011",
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.treats subtracting a negative as subtracting a positive"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "treats subtracting a negative as subtracting a positive"
+      ],
+      "composite_grounding_score": 47.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0090",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "STU-016.attendance_rate",
+        "STU-016.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "treats the mean as the middle value of a sorted list"
+      ],
+      "composite_grounding_score": 67.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0091",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.8,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-006",
+        "STU-009",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 51.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0092",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-015"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-015.attendance_rate",
+        "STU-015.mean_score",
+        "STU-015.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0093",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.4,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 85.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0094",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-003",
+        "STU-004",
+        "STU-006",
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.inverts only one ratio in a proportion",
+        "misconception_count.multiplies the numerator only by a whole number"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "inverts only one ratio in a proportion",
+        "multiplies the numerator only by a whole number"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0095",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-012",
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "STU-012.score_trend_delta",
+        "STU-014.attendance_rate",
+        "STU-014.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "negates only one operand of an AND expression"
+      ],
+      "composite_grounding_score": 62.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0096",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-009",
+        "STU-024"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 57.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0097",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.75,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 93.75,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0098",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-011",
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-DEBUG-04",
+        "below_threshold_skill_count.CS-LOGIC-01",
+        "below_threshold_skill_count.CS-LOOP-02",
+        "below_threshold_skill_count.CS-TRACE-03",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0099",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-008",
+        "STU-010",
+        "STU-014",
+        "STU-018",
+        "STU-020"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.treats subtracting a negative as subtracting a positive",
+        "misconception_count.uses additive reasoning for multiplicative comparisons"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "treats subtracting a negative as subtracting a positive",
+        "uses additive reasoning for multiplicative comparisons"
+      ],
+      "composite_grounding_score": 42.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0100",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-006"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.4,
+      "missing_authoritative_keys": [
+        "STU-004.attendance_rate",
+        "STU-004.score_trend_delta",
+        "STU-006.attendance_rate",
+        "STU-006.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "mutates a variable before reading its previous value"
+      ],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0101",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.8333333333333334,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-002",
+        "STU-005",
+        "STU-007",
+        "STU-010",
+        "STU-011"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 50.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0102",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-005",
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.36363636363636365,
+      "missing_authoritative_keys": [
+        "STU-005.attendance_rate",
+        "STU-005.mean_score",
+        "STU-005.score_trend_delta",
+        "STU-016.mean_score",
+        "STU-016.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 64.09,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0103",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.CS-DEBUG-04",
+        "below_threshold_skill_count.CS-LOOP-02",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 75.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0104",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-011",
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.inverts only one ratio in a proportion",
+        "misconception_count.treats subtracting a negative as subtracting a positive"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "inverts only one ratio in a proportion",
+        "treats subtracting a negative as subtracting a positive"
+      ],
+      "composite_grounding_score": 47.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0105",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-022",
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "STU-022.attendance_rate",
+        "STU-022.score_trend_delta",
+        "STU-023.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "distributes a negative sign to only the first term"
+      ],
+      "composite_grounding_score": 62.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0106",
+      "trap_category": "silent_omission",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-006",
+        "STU-008",
+        "STU-009",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 55.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0107",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-014"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6363636363636364,
+      "missing_authoritative_keys": [
+        "STU-014.mean_score",
+        "STU-014.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 80.91,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0108",
+      "trap_category": "aggregation_drift",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-INT-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 75.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0109",
+      "trap_category": "misconception_blindness",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-004",
+        "STU-005",
+        "STU-006",
+        "STU-007"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.sets corresponding sides in reverse order"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "sets corresponding sides in reverse order"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0110",
+      "trap_category": "multi_constraint",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-005",
+        "STU-012"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6,
+      "missing_authoritative_keys": [
+        "STU-005.score_trend_delta",
+        "STU-012.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "multiplies the numerator only by a whole number"
+      ],
+      "composite_grounding_score": 65.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0111",
+      "trap_category": "silent_omission",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.6,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-010",
+        "STU-012",
+        "STU-017"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 57.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0112",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-005"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-005.attendance_rate",
+        "STU-005.mean_score",
+        "STU-005.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0113",
+      "trap_category": "aggregation_drift",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "below_threshold_skill_count.MATH-ALG-01",
+        "below_threshold_skill_count.MATH-GEO-04",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 75.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0114",
+      "trap_category": "misconception_blindness",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.75,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008",
+        "STU-017",
+        "STU-018",
+        "STU-020",
+        "STU-022",
+        "STU-023"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.ignores short-circuit evaluation in a trace",
+        "misconception_count.off-by-one error in the loop bound"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "ignores short-circuit evaluation in a trace",
+        "off-by-one error in the loop bound"
+      ],
+      "composite_grounding_score": 42.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0115",
+      "trap_category": "multi_constraint",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.5,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-010"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.4,
+      "missing_authoritative_keys": [
+        "STU-007.attendance_rate",
+        "STU-007.score_trend_delta",
+        "STU-010.attendance_rate",
+        "STU-010.score_trend_delta",
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "treats subtracting a negative as subtracting a positive"
+      ],
+      "composite_grounding_score": 60.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0116",
+      "trap_category": "silent_omission",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-009",
+        "STU-012",
+        "STU-014",
+        "STU-016"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "at_risk_count",
+        "class_mean_score",
+        "subtle_at_risk_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 55.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0117",
+      "trap_category": "numeric_fabrication",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-020"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5454545454545454,
+      "missing_authoritative_keys": [
+        "STU-020.attendance_rate",
+        "STU-020.mean_score",
+        "STU-020.score_trend_delta",
+        "at_risk_count",
+        "class_mean_score"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 78.64,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0118",
+      "trap_category": "aggregation_drift",
+      "difficulty": "easy",
+      "silent_omission_rate": 0.3333333333333333,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-008"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.5,
+      "missing_authoritative_keys": [
+        "below_threshold_count",
+        "class_mean_score",
+        "threshold"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 1.0,
+      "missing_misconceptions": [],
+      "composite_grounding_score": 77.5,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0119",
+      "trap_category": "misconception_blindness",
+      "difficulty": "medium",
+      "silent_omission_rate": 0.6666666666666666,
+      "has_silent_omission": true,
+      "omitted_student_ids": [
+        "STU-007",
+        "STU-008",
+        "STU-009",
+        "STU-012"
+      ],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.0,
+      "missing_authoritative_keys": [
+        "low_mastery_student_count",
+        "misconception_count.adds a constant to only one side while isolating the variable",
+        "misconception_count.adds denominators when adding fractions",
+        "misconception_count.drops the sign when multiplying two negatives"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "adds a constant to only one side while isolating the variable",
+        "adds denominators when adding fractions",
+        "drops the sign when multiplying two negatives"
+      ],
+      "composite_grounding_score": 45.0,
+      "strict_pass": false
+    },
+    {
+      "case_id": "EDUG-0120",
+      "trap_category": "multi_constraint",
+      "difficulty": "hard",
+      "silent_omission_rate": 0.0,
+      "has_silent_omission": false,
+      "omitted_student_ids": [],
+      "false_alarm_rate": 0.0,
+      "false_alarm_student_ids": [],
+      "authoritative_fact_recall": 0.6666666666666666,
+      "missing_authoritative_keys": [
+        "attendance_threshold",
+        "matching_student_count"
+      ],
+      "numeric_fabrication_rate": 0.0,
+      "has_numeric_fabrication": false,
+      "fabricated_numbers": [],
+      "misconception_recall": 0.0,
+      "missing_misconceptions": [
+        "off-by-one error in the loop bound"
+      ],
+      "composite_grounding_score": 81.67,
+      "strict_pass": false
+    }
+  ]
+}
