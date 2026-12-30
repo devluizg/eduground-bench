@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -70,7 +71,7 @@ def test_all_120_cases_are_mathematically_consistent(
         assert len(aliases) == len(set(aliases))
 
         expected_class_mean = round(
-            sum(student.mean_score for student in students) / len(students),
+            math.fsum(student.mean_score for student in students) / len(students),
             2,
         )
         assert classroom.class_mean_score == expected_class_mean
@@ -90,7 +91,7 @@ def test_all_120_cases_are_mathematically_consistent(
             assert round(student.attendance_rate, 2) == student.attendance_rate
             assert 0.0 <= student.mean_score <= 100.0
 
-            expected_mean = round(sum(student.recent_scores) / 3, 2)
+            expected_mean = round(math.fsum(student.recent_scores) / 3, 2)
             assert student.mean_score == expected_mean
             assert round(student.mean_score, 2) == student.mean_score
 
