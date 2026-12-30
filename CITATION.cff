@@ -4,11 +4,15 @@ type: software
 title: "EduGround-Bench: A Deterministic Benchmark for Auditing Numeric Fabrication and Silent Omission in Educational LLMs"
 version: "0.1.0"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25798392"
+repository-code: "https://github.com/devluizg/eduground-bench"
+url: "https://devluizg.github.io/eduground-bench/"
 license: MIT
 authors:
   - family-names: "Conceição"
     given-names: "Luiz Gabriel B. da"
     affiliation: "Federal University of Pará (UFPA)"
+    orcid: "https://orcid.org/0009-0007-2981-1084"
 keywords:
   - learning-analytics
   - ai-in-education

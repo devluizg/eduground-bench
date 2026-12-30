@@ -31,6 +31,11 @@ classifiers = [
 ]
 dependencies = ["pydantic>=2.5"]
 
+[project.urls]
+Homepage = "https://devluizg.github.io/eduground-bench/"
+Repository = "https://github.com/devluizg/eduground-bench"
+DOI = "https://doi.org/10.5281/zenodo.25798392"
+
 [project.scripts]
 eduground = "eduground.cli:main"
 

@@ -2,10 +2,15 @@
 
 **A Deterministic Benchmark for Auditing Numeric Fabrication and Silent Omission in Educational LLMs**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798392.svg)](https://doi.org/10.5281/zenodo.25798392)
+[![CI](https://github.com/devluizg/eduground-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/devluizg/eduground-bench/actions/workflows/ci.yml)
+[![Leaderboard](https://img.shields.io/badge/leaderboard-live-10b981)](https://devluizg.github.io/eduground-bench/)
 [![Version](https://img.shields.io/badge/version-0.1.0-0f766e)](#citation)
 [![License](https://img.shields.io/badge/license-MIT-2563eb)](LICENSE)
 [![Benchmark](https://img.shields.io/badge/cases-120-f59e0b)](data/eduground_bench_v0_1.jsonl)
 [![Evaluator](https://img.shields.io/badge/evaluator-deterministic-b45309)](src/eduground/evaluator.py)
+
+**[Explore the Live Interactive Leaderboard & Case Inspector](https://devluizg.github.io/eduground-bench/)** | **[Zenodo Archive (DOI: 10.5281/zenodo.25798392)](https://doi.org/10.5281/zenodo.25798392)**
 
 EduGround-Bench is an open, reproducible benchmark for evaluating whether large language models produce grounded, auditable answers when teachers and learning analysts query classroom data. Unlike benchmarks that rely on holistic rubric grading or an LLM judge, every case in EduGround-Bench is paired with deterministic ground truth, and every response is audited by rule-based extraction and tolerance-aware numeric grounding.
 
@@ -332,7 +337,9 @@ If you use EduGround-Bench in academic work or educational technology evaluation
   version   = {0.1.0},
   year      = {2026},
   date      = {2026-12-30},
-  publisher = {Federal University of Pará (UFPA)},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25798392},
+  url       = {https://github.com/devluizg/eduground-bench},
   license   = {MIT}
 }
 ```
