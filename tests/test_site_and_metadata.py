@@ -81,13 +81,15 @@ def test_export_static_site_builds_offline_bundle_with_15_cases(tmp_path: Path) 
     entries = payload["leaderboard"]["entries"]
     assert [entry["model_name"] for entry in entries] == [
         "oracle",
+        "gemini-2.5-flash",
+        "nvidia/nemotron-3.5-lightning:free",
         "heuristic-top-k",
         "heuristic-ungrounded",
     ]
-    assert [entry["rank"] for entry in entries] == [1, 2, 3]
+    assert [entry["rank"] for entry in entries] == [1, 2, 3, 4, 5]
 
     models = payload["models"]
-    assert len(models) == 3
+    assert len(models) == 5
     for model in models:
         assert set(model["by_trap_category"]) == set(EXPECTED_TRAPS)
         assert set(model["by_difficulty"]) == EXPECTED_DIFFICULTIES

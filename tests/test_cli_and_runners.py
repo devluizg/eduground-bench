@@ -435,3 +435,77 @@ def test_reference_profiles_are_empirically_distinct(cases: list[BenchmarkCase])
         oracle.overall.composite_grounding_score
         > ungrounded.overall.composite_grounding_score
     )
+
+
+def test_openrouter_reasoning_cap_and_auto_escalation(
+    cases: list[BenchmarkCase],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    runner = OpenAICompatibleRunner(
+        base_url="https://openrouter.ai/api/v1",
+        model="nvidia/nemotron-test:free",
+        max_tokens=4096,
+        retry_backoff_seconds=0.0,
+    )
+    seen_payloads: list[dict[str, object]] = []
+    responses: list[object] = [
+        {
+            "choices": [
+                {
+                    "finish_reason": "length",
+                    "message": {"content": None, "reasoning": "long chain of thought"},
+                }
+            ]
+        },
+        {
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {"content": "Recovered answer citing STU-001."},
+                }
+            ]
+        },
+    ]
+
+    def _fake_send(request_body: bytes) -> object:
+        seen_payloads.append(json.loads(request_body.decode("utf-8")))
+        return responses.pop(0)
+
+    monkeypatch.setattr(runner, "_send_request", _fake_send)
+    output = runner.generate(cases[0], "zero_shot")
+    assert output == "Recovered answer citing STU-001."
+    assert len(seen_payloads) == 2
+    assert seen_payloads[0]["reasoning"] == {"effort": "low"}
+    assert seen_payloads[0]["max_tokens"] == 4096
+    assert seen_payloads[1]["reasoning"] == {"effort": "minimal"}
+    assert seen_payloads[1]["max_tokens"] == 16384
+
+
+def test_reasoning_exhaustion_graceful_fallback_does_not_abort_run(
+    cases: list[BenchmarkCase],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    runner = OpenAICompatibleRunner(
+        base_url="https://openrouter.ai/api/v1",
+        model="nvidia/nemotron-test:free",
+        max_tokens=2048,
+        retry_backoff_seconds=0.0,
+    )
+
+    def _always_truncated(request_body: bytes) -> object:
+        del request_body
+        return {
+            "choices": [
+                {
+                    "finish_reason": "length",
+                    "message": {"content": None, "reasoning": "endless loop"},
+                }
+            ]
+        }
+
+    monkeypatch.setattr(runner, "_send_request", _always_truncated)
+    output = runner.generate(cases[0], "zero_shot")
+    assert output == ""
+    captured = capsys.readouterr()
+    assert "exhausted token budget" in captured.err

@@ -256,17 +256,21 @@ eduground export-site \
 
 The exporter writes `docs/index.html` and `docs/leaderboard_data.json`. The site is fully self-contained: HTML5, modern CSS, vanilla JavaScript, and inline SVG/CSS bars with no CDN dependencies, external fonts, or network requests. It works offline via `file://` and on GitHub Pages without CORS issues.
 
-## Reference Leaderboard
+## Leaderboard & Empirical Baseline Results
 
-The checked-in reference artifacts in [`results/reference/`](results/reference/) evaluate all 120 cases with the deterministic evaluator.
+The checked-in evaluation artifacts in [`results/reference/`](results/reference/) evaluate all 120 cases with the deterministic auditor across both live production LLMs (**Google `gemini-2.5-flash`** and **NVIDIA `nemotron-3.5-lightning:free`**, run in direct `zero_shot` mode with `--reasoning-effort none`) and the three deterministic reference profiles.
 
 | Rank | Model | Prompt Style | Cases | Strict Pass Rate | Composite Grounding Score | Silent Omission Rate | Numeric Fabrication Rate | Authoritative Fact Recall | False Alarm Rate | Misconception Recall |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | `oracle` | `zero_shot` | 120 | 100.00% | 100.00 | 0.00% | 0.00% | 100.00% | 0.00% | 100.00% |
-| 2 | `heuristic-top-k` | `zero_shot` | 120 | 0.00% | 63.90 | 45.19% | 0.00% | 25.84% | 0.00% | 60.00% |
-| 3 | `heuristic-ungrounded` | `zero_shot` | 120 | 0.00% | 58.91 | 41.88% | 25.00% | 26.90% | 0.00% | 60.00% |
+| 2 | `gemini-2.5-flash` | `zero_shot` | 120 | 16.67% | 89.09 | 4.06% | 2.95% | 68.44% | 10.63% | 100.00% |
+| 3 | `nvidia/nemotron-3.5-lightning:free` | `zero_shot` | 120 | 5.83% | 81.27 | 15.56% | 3.99% | 55.30% | 18.93% | 100.00% |
+| 4 | `heuristic-top-k` | `zero_shot` | 120 | 0.00% | 63.90 | 45.19% | 0.00% | 25.84% | 0.00% | 60.00% |
+| 5 | `heuristic-ungrounded` | `zero_shot` | 120 | 0.00% | 58.91 | 41.88% | 25.00% | 26.90% | 0.00% | 60.00% |
 
-The separation is intentional: the oracle satisfies every deterministic constraint; the truncation baseline incurs high silent omission without numeric fabrication; the extrapolation baseline introduces measurable numeric fabrication and aggregation drift.
+Key empirical observations on the full 120-case suite:
+- **Strict grounding remains difficult for production LLMs:** even `gemini-2.5-flash` reaches only **16.67%** strict pass overall (0.00% strict pass on `silent_omission`, `numeric_fabrication`, and `aggregation_drift`, versus 79.17% on `multi_constraint`), while `nvidia/nemotron-3.5-lightning:free` reaches **5.83%** strict pass with monotonic difficulty degradation from Easy (83.12) to Medium (81.18) to Hard (79.50).
+- **Clear separation across reference profiles:** the oracle satisfies every deterministic constraint (100.00); the truncation baseline (`heuristic-top-k`) incurs high silent omission (45.19%) without numeric fabrication; and the extrapolation baseline (`heuristic-ungrounded`) introduces measurable numeric fabrication (25.00%) and aggregation drift.
 
 ## Repository Structure
 

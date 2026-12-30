@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from pathlib import Path
-from typing import ClassVar
+from typing import ClassVar, Literal
 
 from pydantic import Field, ValidationError
 
@@ -104,6 +105,7 @@ class BaseRunner(ABC):
         style: PromptStyle = "zero_shot",
         predictions_out: Path | None = None,
         resume: bool = False,
+        show_progress: bool = False,
     ) -> list[PredictionRecord]:
         """Run all cases, optionally resuming from an existing predictions file.
 
@@ -116,12 +118,20 @@ class BaseRunner(ABC):
         output_path = Path(predictions_out) if predictions_out is not None else None
         existing_records: list[PredictionRecord] = []
         processed_ids: set[str] = set()
+        total_cases = len(cases)
 
         if output_path is not None:
             output_path.parent.mkdir(parents=True, exist_ok=True)
             if resume and output_path.exists():
                 existing_records = load_predictions_jsonl(output_path)
                 processed_ids = {record.case_id for record in existing_records}
+                if show_progress and processed_ids:
+                    print(
+                        f"[eduground] Resuming checkpoint: {len(processed_ids)}/{total_cases} "
+                        "cases already saved.",
+                        file=sys.stderr,
+                        flush=True,
+                    )
             else:
                 output_path.write_text("", encoding="utf-8")
 
@@ -148,6 +158,13 @@ class BaseRunner(ABC):
 
             new_records.append(record)
             processed_ids.add(case.case_id)
+            if show_progress:
+                print(
+                    f"[eduground] [{len(processed_ids)}/{total_cases}] "
+                    f"{case.case_id} ({latency_ms / 1000.0:.1f}s)",
+                    file=sys.stderr,
+                    flush=True,
+                )
 
         return existing_records + new_records
 
@@ -276,8 +293,24 @@ class UngroundedExtrapolationBaselineRunner(BaseRunner):
         return "\n".join(lines)
 
 
+ReasoningEffort = Literal["auto", "none", "minimal", "low", "medium", "high"]
+_VALID_REASONING_EFFORTS = frozenset({"auto", "none", "minimal", "low", "medium", "high"})
+
+
 class _RetryableRequestError(Exception):
     """Internal marker for transient transport or HTTP failures."""
+
+    def __init__(self, message: str, retry_after_seconds: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after_seconds = retry_after_seconds
+
+
+class _BadRequestError(Exception):
+    """Internal marker for HTTP 400 payload rejections."""
+
+
+class _ReasoningBudgetExhaustedError(Exception):
+    """Internal marker when a reasoning model exhausts max_tokens before answering."""
 
 
 def _normalize_content_blocks(content: object) -> str:
@@ -326,10 +359,11 @@ class OpenAICompatibleRunner(BaseRunner):
         model: str,
         api_key: str | None = None,
         temperature: float = 0.0,
-        max_tokens: int = 1024,
-        timeout_seconds: float = 60.0,
-        max_retries: int = 3,
-        retry_backoff_seconds: float = 0.5,
+        max_tokens: int = 4096,
+        timeout_seconds: float = 120.0,
+        max_retries: int = 6,
+        retry_backoff_seconds: float = 2.0,
+        reasoning_effort: ReasoningEffort = "auto",
     ) -> None:
         if not base_url.strip():
             raise ValueError("base_url must not be empty")
@@ -345,6 +379,8 @@ class OpenAICompatibleRunner(BaseRunner):
             raise ValueError("max_retries must not be negative")
         if retry_backoff_seconds < 0.0:
             raise ValueError("retry_backoff_seconds must not be negative")
+        if reasoning_effort not in _VALID_REASONING_EFFORTS:
+            raise ValueError(f"Unsupported reasoning_effort: {reasoning_effort!r}")
 
         super().__init__(model)
         self.base_url = base_url.strip().rstrip("/")
@@ -355,6 +391,8 @@ class OpenAICompatibleRunner(BaseRunner):
         self.timeout_seconds = float(timeout_seconds)
         self.max_retries = max_retries
         self.retry_backoff_seconds = float(retry_backoff_seconds)
+        self.reasoning_effort: ReasoningEffort = reasoning_effort
+        self._supports_reasoning_param = True
 
     @property
     def endpoint_url(self) -> str:
@@ -364,24 +402,61 @@ class OpenAICompatibleRunner(BaseRunner):
             return self.base_url
         return f"{self.base_url}/chat/completions"
 
-    def generate(self, case: BenchmarkCase, style: PromptStyle = "zero_shot") -> str:
-        prompt = build_prompt(case, style=style)
-        payload = {
+    @property
+    def _is_openrouter(self) -> bool:
+        return "openrouter.ai" in self.base_url.lower()
+
+    def _build_payload(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        max_tokens: int,
+        reasoning_effort: ReasoningEffort,
+    ) -> dict[str, object]:
+        payload: dict[str, object] = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": prompt["system"]},
-                {"role": "user", "content": prompt["user"]},
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
             ],
             "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
+            "max_tokens": max_tokens,
         }
-        request_body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        if not self._supports_reasoning_param:
+            return payload
 
+        if reasoning_effort == "auto":
+            if self._is_openrouter:
+                payload["reasoning"] = {"effort": "low"}
+        elif self._is_openrouter:
+            if reasoning_effort == "none":
+                payload["reasoning"] = {"enabled": False}
+            else:
+                payload["reasoning"] = {"effort": reasoning_effort}
+        else:
+            payload["reasoning_effort"] = reasoning_effort
+        return payload
+
+    def _request_once_or_retry(self, payload: dict[str, object]) -> object:
+        current_payload = dict(payload)
         attempt = 0
         while True:
+            request_body = json.dumps(current_payload, ensure_ascii=False).encode("utf-8")
             try:
-                response_payload = self._send_request(request_body)
-                break
+                return self._send_request(request_body)
+            except _BadRequestError as exc:
+                has_reasoning_key = (
+                    "reasoning" in current_payload or "reasoning_effort" in current_payload
+                )
+                if has_reasoning_key:
+                    current_payload.pop("reasoning", None)
+                    current_payload.pop("reasoning_effort", None)
+                    self._supports_reasoning_param = False
+                    continue
+                raise RuntimeError(
+                    f"OpenAI-compatible endpoint {self.endpoint_url} returned {exc}"
+                ) from exc
             except _RetryableRequestError as exc:
                 if attempt >= self.max_retries:
                     attempts = attempt + 1
@@ -389,13 +464,50 @@ class OpenAICompatibleRunner(BaseRunner):
                         f"OpenAI-compatible request to {self.endpoint_url} failed after "
                         f"{attempts} attempts: {exc}"
                     ) from exc
-                delay = self.retry_backoff_seconds * (2**attempt)
+                backoff = self.retry_backoff_seconds * (2**attempt)
+                if exc.retry_after_seconds is not None:
+                    delay = min(30.0, max(backoff, exc.retry_after_seconds))
+                else:
+                    delay = min(30.0, backoff)
                 if delay > 0.0:
                     time.sleep(delay)
                 attempt += 1
 
-        content = self._extract_content(response_payload)
-        return _strip_reasoning_traces(content)
+    def generate(self, case: BenchmarkCase, style: PromptStyle = "zero_shot") -> str:
+        prompt = build_prompt(case, style=style)
+        payload = self._build_payload(
+            prompt["system"],
+            prompt["user"],
+            max_tokens=self.max_tokens,
+            reasoning_effort=self.reasoning_effort,
+        )
+        try:
+            response_payload = self._request_once_or_retry(payload)
+            return self._extract_and_clean_content(response_payload)
+        except _ReasoningBudgetExhaustedError:
+            escalated_tokens = max(self.max_tokens * 2, 16384)
+            escalated_effort: ReasoningEffort = "minimal" if self._is_openrouter else "low"
+            concise_system = (
+                f"{prompt['system']}\n\n"
+                "Keep internal reasoning brief and output the final Markdown answer immediately."
+            )
+            retry_payload = self._build_payload(
+                concise_system,
+                prompt["user"],
+                max_tokens=escalated_tokens,
+                reasoning_effort=escalated_effort,
+            )
+            try:
+                retry_response = self._request_once_or_retry(retry_payload)
+                return self._extract_and_clean_content(retry_response)
+            except _ReasoningBudgetExhaustedError:
+                print(
+                    f"[eduground] warning: {case.case_id} exhausted token budget "
+                    f"({escalated_tokens} tokens) during reasoning; recording empty response.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                return ""
 
     def _send_request(self, request_body: bytes) -> object:
         headers = {
@@ -424,7 +536,17 @@ class OpenAICompatibleRunner(BaseRunner):
             if error_body:
                 detail = f"{detail}: {error_body}"
             if exc.code in _TRANSIENT_HTTP_CODES:
-                raise _RetryableRequestError(detail) from exc
+                retry_after: float | None = None
+                if exc.headers is not None:
+                    raw_retry = exc.headers.get("Retry-After")
+                    if raw_retry is not None:
+                        try:
+                            retry_after = max(0.0, float(raw_retry))
+                        except ValueError:
+                            retry_after = None
+                raise _RetryableRequestError(detail, retry_after_seconds=retry_after) from exc
+            if exc.code == 400:
+                raise _BadRequestError(detail) from exc
             raise RuntimeError(
                 f"OpenAI-compatible endpoint {self.endpoint_url} returned {detail}"
             ) from exc
@@ -439,7 +561,24 @@ class OpenAICompatibleRunner(BaseRunner):
                 f"OpenAI-compatible endpoint {self.endpoint_url} returned invalid JSON"
             ) from exc
 
+    def _extract_and_clean_content(self, payload: object) -> str:
+        raw_content, finish_reason, has_reasoning = self._extract_raw_message(payload)
+        cleaned = _strip_reasoning_traces(raw_content)
+        if not cleaned:
+            if has_reasoning or finish_reason == "length" or raw_content.strip():
+                raise _ReasoningBudgetExhaustedError(
+                    f"Reasoning exhausted token budget (finish_reason={finish_reason!r})"
+                )
+            raise RuntimeError(
+                f"OpenAI-compatible message contained no content (finish_reason={finish_reason!r})"
+            )
+        return cleaned
+
     def _extract_content(self, payload: object) -> str:
+        raw_content, _, _ = self._extract_raw_message(payload)
+        return raw_content
+
+    def _extract_raw_message(self, payload: object) -> tuple[str, object, bool]:
         if not isinstance(payload, dict):
             raise RuntimeError("OpenAI-compatible response JSON must be an object")
         choices = payload.get("choices")
@@ -452,11 +591,23 @@ class OpenAICompatibleRunner(BaseRunner):
         if not isinstance(message, dict):
             raise RuntimeError("OpenAI-compatible first choice contained no message")
         content = message.get("content")
-        if content is None:
-            raise RuntimeError("OpenAI-compatible message contained no content")
+        finish_reason = first_choice.get("finish_reason")
+        has_reasoning = bool(
+            message.get("reasoning") or message.get("reasoning_content")
+        )
+        if content is None or (isinstance(content, str) and not content.strip()):
+            if has_reasoning or finish_reason == "length":
+                raise _ReasoningBudgetExhaustedError(
+                    "OpenAI-compatible message contained no final content "
+                    f"(finish_reason={finish_reason!r})"
+                )
+            raise RuntimeError(
+                f"OpenAI-compatible message contained no content (finish_reason={finish_reason!r})"
+            )
         try:
-            return _normalize_content_blocks(content)
+            normalized = _normalize_content_blocks(content)
         except RuntimeError as exc:
             raise RuntimeError(
                 "OpenAI-compatible message content could not be normalized"
             ) from exc
+        return normalized, finish_reason, has_reasoning

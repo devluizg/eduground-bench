@@ -42,6 +42,7 @@ _PROVIDERS = (
     "openai-compatible",
 )
 _STYLES = ("zero_shot", "grounded_checklist")
+_REASONING_EFFORTS = ("auto", "none", "minimal", "low", "medium", "high")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -70,7 +71,8 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--base-url", default=None)
     run_parser.add_argument("--api-key-env", default="OPENAI_API_KEY")
     run_parser.add_argument("--temperature", type=float, default=0.0)
-    run_parser.add_argument("--max-tokens", type=int, default=1024)
+    run_parser.add_argument("--max-tokens", type=int, default=4096)
+    run_parser.add_argument("--reasoning-effort", choices=_REASONING_EFFORTS, default="auto")
     run_parser.add_argument("--limit", type=int, default=None)
     run_parser.add_argument("--resume", action="store_true")
     run_parser.add_argument("--predictions-out", type=Path, default=Path("results/predictions.jsonl"))
@@ -132,6 +134,7 @@ def _create_runner(args: argparse.Namespace) -> BaseRunner:
         api_key=api_key,
         temperature=args.temperature,
         max_tokens=args.max_tokens,
+        reasoning_effort=args.reasoning_effort,
     )
 
 
@@ -205,6 +208,7 @@ def _handle_run(args: argparse.Namespace) -> int:
         style,
         predictions_out=args.predictions_out,
         resume=args.resume,
+        show_progress=(args.provider == "openai-compatible"),
     )
 
     records = load_predictions_jsonl(args.predictions_out)

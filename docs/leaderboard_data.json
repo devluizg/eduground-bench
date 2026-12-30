@@ -36,6 +36,32 @@
       },
       {
         "rank": 2,
+        "model_name": "gemini-2.5-flash",
+        "prompt_style": "zero_shot",
+        "total_cases": 120,
+        "strict_pass_rate": 0.16666666666666666,
+        "composite_grounding_score": 89.09,
+        "silent_omission_rate": 0.04056547619047619,
+        "numeric_fabrication_rate": 0.029475952020328832,
+        "authoritative_fact_recall": 0.6843704906204907,
+        "false_alarm_rate": 0.10634762580414754,
+        "misconception_recall": 1.0
+      },
+      {
+        "rank": 3,
+        "model_name": "nvidia/nemotron-3.5-lightning:free",
+        "prompt_style": "zero_shot",
+        "total_cases": 120,
+        "strict_pass_rate": 0.058333333333333334,
+        "composite_grounding_score": 81.27,
+        "silent_omission_rate": 0.15555555555555556,
+        "numeric_fabrication_rate": 0.039857178919163634,
+        "authoritative_fact_recall": 0.5529527417027417,
+        "false_alarm_rate": 0.1892579642520499,
+        "misconception_recall": 1.0
+      },
+      {
+        "rank": 4,
         "model_name": "heuristic-top-k",
         "prompt_style": "zero_shot",
         "total_cases": 120,
@@ -48,7 +74,7 @@
         "misconception_recall": 0.6
       },
       {
-        "rank": 3,
+        "rank": 5,
         "model_name": "heuristic-ungrounded",
         "prompt_style": "zero_shot",
         "total_cases": 120,
@@ -165,6 +191,206 @@
     },
     {
       "rank": 2,
+      "model_name": "gemini-2.5-flash",
+      "prompt_style": "zero_shot",
+      "total_cases": 120,
+      "overall": {
+        "count": 120,
+        "strict_pass_rate": 0.16666666666666666,
+        "silent_omission_rate": 0.04056547619047619,
+        "numeric_fabrication_rate": 0.029475952020328832,
+        "authoritative_fact_recall": 0.6843704906204907,
+        "false_alarm_rate": 0.10634762580414754,
+        "misconception_recall": 1.0,
+        "composite_grounding_score": 89.09
+      },
+      "by_trap_category": {
+        "silent_omission": {
+          "count": 24,
+          "strict_pass_rate": 0.0,
+          "silent_omission_rate": 0.03541666666666667,
+          "numeric_fabrication_rate": 0.03889730593882343,
+          "authoritative_fact_recall": 0.27777777777777773,
+          "false_alarm_rate": 0.12820512820512822,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 78.63
+        },
+        "numeric_fabrication": {
+          "count": 24,
+          "strict_pass_rate": 0.0,
+          "silent_omission_rate": 0.041666666666666664,
+          "numeric_fabrication_rate": 0.050433665879068175,
+          "authoritative_fact_recall": 0.7817234848484849,
+          "false_alarm_rate": 0.11186633414894286,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 90.91
+        },
+        "aggregation_drift": {
+          "count": 24,
+          "strict_pass_rate": 0.0,
+          "silent_omission_rate": 0.0798611111111111,
+          "numeric_fabrication_rate": 0.04508582532078959,
+          "authoritative_fact_recall": 0.7703373015873015,
+          "false_alarm_rate": 0.2916666666666667,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 87.82
+        },
+        "misconception_blindness": {
+          "count": 24,
+          "strict_pass_rate": 0.041666666666666664,
+          "silent_omission_rate": 0.011160714285714286,
+          "numeric_fabrication_rate": 0.008333333333333333,
+          "authoritative_fact_recall": 0.6354166666666666,
+          "false_alarm_rate": 0.0,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 90.34
+        },
+        "multi_constraint": {
+          "count": 24,
+          "strict_pass_rate": 0.7916666666666666,
+          "silent_omission_rate": 0.03472222222222222,
+          "numeric_fabrication_rate": 0.004629629629629629,
+          "authoritative_fact_recall": 0.9565972222222222,
+          "false_alarm_rate": 0.0,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 97.76
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 40,
+          "strict_pass_rate": 0.175,
+          "silent_omission_rate": 0.03958333333333333,
+          "numeric_fabrication_rate": 0.031172944087309272,
+          "authoritative_fact_recall": 0.7164962121212122,
+          "false_alarm_rate": 0.15357142857142858,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 89.41
+        },
+        "medium": {
+          "count": 40,
+          "strict_pass_rate": 0.2,
+          "silent_omission_rate": 0.022916666666666665,
+          "numeric_fabrication_rate": 0.0205940901953833,
+          "authoritative_fact_recall": 0.6939664502164502,
+          "false_alarm_rate": 0.10757783882783882,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 90.07
+        },
+        "hard": {
+          "count": 40,
+          "strict_pass_rate": 0.125,
+          "silent_omission_rate": 0.05919642857142857,
+          "numeric_fabrication_rate": 0.036660821778293926,
+          "authoritative_fact_recall": 0.6426488095238095,
+          "false_alarm_rate": 0.05789361001317524,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 87.79
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "model_name": "nvidia/nemotron-3.5-lightning:free",
+      "prompt_style": "zero_shot",
+      "total_cases": 120,
+      "overall": {
+        "count": 120,
+        "strict_pass_rate": 0.058333333333333334,
+        "silent_omission_rate": 0.15555555555555556,
+        "numeric_fabrication_rate": 0.039857178919163634,
+        "authoritative_fact_recall": 0.5529527417027417,
+        "false_alarm_rate": 0.1892579642520499,
+        "misconception_recall": 1.0,
+        "composite_grounding_score": 81.27
+      },
+      "by_trap_category": {
+        "silent_omission": {
+          "count": 24,
+          "strict_pass_rate": 0.0,
+          "silent_omission_rate": 0.20148809523809522,
+          "numeric_fabrication_rate": 0.04401070092608153,
+          "authoritative_fact_recall": 0.13888888888888887,
+          "false_alarm_rate": 0.36496831410514274,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 67.68
+        },
+        "numeric_fabrication": {
+          "count": 24,
+          "strict_pass_rate": 0.0,
+          "silent_omission_rate": 0.3611111111111111,
+          "numeric_fabrication_rate": 0.05519701567495685,
+          "authoritative_fact_recall": 0.5587121212121212,
+          "false_alarm_rate": 0.11428002854633289,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 75.61
+        },
+        "aggregation_drift": {
+          "count": 24,
+          "strict_pass_rate": 0.0,
+          "silent_omission_rate": 0.05486111111111111,
+          "numeric_fabrication_rate": 0.0781331499835753,
+          "authoritative_fact_recall": 0.6532738095238095,
+          "false_alarm_rate": 0.2234696684744639,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 85.5
+        },
+        "misconception_blindness": {
+          "count": 24,
+          "strict_pass_rate": 0.125,
+          "silent_omission_rate": 0.08392857142857142,
+          "numeric_fabrication_rate": 0.01599264705882353,
+          "authoritative_fact_recall": 0.5625,
+          "false_alarm_rate": 0.22504006410256408,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 83.89
+        },
+        "multi_constraint": {
+          "count": 24,
+          "strict_pass_rate": 0.16666666666666666,
+          "silent_omission_rate": 0.07638888888888888,
+          "numeric_fabrication_rate": 0.005952380952380952,
+          "authoritative_fact_recall": 0.8513888888888889,
+          "false_alarm_rate": 0.01853174603174603,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 93.66
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "count": 40,
+          "strict_pass_rate": 0.075,
+          "silent_omission_rate": 0.11297619047619048,
+          "numeric_fabrication_rate": 0.04557069236613595,
+          "authoritative_fact_recall": 0.5858414502164502,
+          "false_alarm_rate": 0.19940476190476192,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 83.12
+        },
+        "medium": {
+          "count": 40,
+          "strict_pass_rate": 0.075,
+          "silent_omission_rate": 0.17124999999999999,
+          "numeric_fabrication_rate": 0.03886179681970046,
+          "authoritative_fact_recall": 0.5558441558441558,
+          "false_alarm_rate": 0.1606447718947719,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 81.18
+        },
+        "hard": {
+          "count": 40,
+          "strict_pass_rate": 0.025,
+          "silent_omission_rate": 0.18244047619047618,
+          "numeric_fabrication_rate": 0.035139047571654494,
+          "authoritative_fact_recall": 0.5171726190476191,
+          "false_alarm_rate": 0.207724358956616,
+          "misconception_recall": 1.0,
+          "composite_grounding_score": 79.5
+        }
+      }
+    },
+    {
+      "rank": 4,
       "model_name": "heuristic-top-k",
       "prompt_style": "zero_shot",
       "total_cases": 120,
@@ -264,7 +490,7 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 5,
       "model_name": "heuristic-ungrounded",
       "prompt_style": "zero_shot",
       "total_cases": 120,
