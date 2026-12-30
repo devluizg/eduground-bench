@@ -7,6 +7,7 @@ are checked against the underlying student records.
 
 from __future__ import annotations
 
+import math
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
@@ -113,7 +114,7 @@ class StudentRecord(_StrictModel):
         for score in self.recent_scores:
             _require_precision(score, 1, "recent_scores")
 
-        expected_mean = round(sum(self.recent_scores) / len(self.recent_scores), 2)
+        expected_mean = round(math.fsum(self.recent_scores) / len(self.recent_scores), 2)
         if self.mean_score != expected_mean:
             raise ValueError(f"mean_score must equal {expected_mean}, got {self.mean_score}")
 
@@ -167,7 +168,7 @@ class ClassroomSnapshot(_StrictModel):
             raise ValueError("students must not contain duplicate student_id entries")
 
         expected_mean = round(
-            sum(student.mean_score for student in self.students) / len(self.students),
+            math.fsum(student.mean_score for student in self.students) / len(self.students),
             2,
         )
         if self.class_mean_score != expected_mean:

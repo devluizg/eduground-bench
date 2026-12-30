@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 from collections import Counter
 from collections.abc import Iterable, Sequence
@@ -342,7 +343,7 @@ def _sample_scores(
             round(_clamp(value, 0.0, 100.0), 1)
             for value in (score_1, score_2, score_3)
         ]
-        mean_score = round(sum(scores) / len(scores), 2)
+        mean_score = round(math.fsum(scores) / len(scores), 2)
         trend_delta = round(scores[-1] - scores[0], 2)
 
         mean_matches = (mean_score < RISK_MEAN_SCORE_THRESHOLD) == low_mean
@@ -1083,7 +1084,7 @@ def _generate_case(
         )
 
     class_mean_score = round(
-        sum(student.mean_score for student in students) / len(students),
+        math.fsum(student.mean_score for student in students) / len(students),
         2,
     )
     at_risk_count = sum(1 for student in students if student.is_at_risk)
