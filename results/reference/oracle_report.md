@@ -5,17 +5,19 @@
 - **Model:** `oracle`
 - **Prompt style:** `zero_shot`
 - **Cases evaluated:** 120
-- **Strict passes:** 120/120 (100.00%)
-- **Composite grounding score:** 100.00 / 100.00
+- **Strict passes:** 120/120 (100.00%) (95% bootstrap CI: [100.00%, 100.00%])
+- **Composite grounding score:** 100.00 / 100.00 (95% bootstrap CI: [100.00, 100.00])
 
-The evaluation audits student-group recall, numeric grounding, authoritative fact recall, false alarms, and misconception coverage against deterministic ground truth. Rates are macro-averaged over cases. The composite score weights non-omission (30%), numeric grounding (25%), authoritative fact recall (25%), false-alarm avoidance (10%), and misconception recall (10%).
+The evaluation audits student-group recall, numeric grounding, authoritative fact recall, false alarms, and misconception coverage against deterministic ground truth. Rates are macro-averaged over cases; 95% confidence intervals use non-parametric percentile bootstrap (2,000 resamples, seed=2027). The composite score weights non-omission (30%), numeric grounding (25%), authoritative fact recall (25%), false-alarm avoidance (10%), and misconception recall (10%).
 
 ## Global Metrics
 
 | Metric | Value |
 |---|---:|
 | Strict Pass Rate | 100.00% |
+| Strict Pass 95% CI | [100.00%, 100.00%] |
 | Composite Grounding Score | 100.00 |
+| Composite Score 95% CI | [100.00, 100.00] |
 | Silent Omission Rate | 0.00% |
 | Numeric Fabrication Rate | 0.00% |
 | Authoritative Fact Recall | 100.00% |

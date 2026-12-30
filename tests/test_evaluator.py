@@ -9,10 +9,12 @@ import pytest
 from eduground import (
     CaseEvaluationResult,
     CategoryMetrics,
+    ConfidenceInterval,
     DifficultyMetrics,
     SuiteEvaluationReport,
     build_oracle_response,
     build_prompt,
+    compute_bootstrap_ci95,
     evaluate_case,
     evaluate_suite,
     extract_mentioned_students,
@@ -256,6 +258,78 @@ def test_semantic_equivalence_and_local_negation_do_not_create_false_alarms(
     assert result.false_alarm_rate == 0.0
     assert result.false_alarm_student_ids == []
     assert result.strict_pass is True
+
+    # Comma-enumerated exclusion lists and full-roster class-mean calculation sections
+    # must not trigger false alarms.
+    forbidden_sample = case.ground_truth.forbidden_student_ids[:3]
+    exclusion_note = (
+        "Note: Students who do not meet any of the specified criteria, such as "
+        + ", ".join(forbidden_sample)
+        + ", are excluded from the at-risk group."
+    )
+    assert extract_mentioned_students(exclusion_note, classroom) == set()
+
+    mean_scratchpad = "### (a) Class Mean Score\n" + "\n".join(
+        f"- {student.student_id}: {student.mean_score:.2f}" for student in classroom.students
+    )
+    with_scratchpad = f"{mean_scratchpad}\n\n{oracle_response}"
+    scratchpad_result = evaluate_case(case, with_scratchpad)
+    assert scratchpad_result.false_alarm_rate == 0.0
+    assert scratchpad_result.strict_pass is True
+
+
+def test_student_bound_authoritative_recall_and_scoped_structural_counts(
+    cases: list[BenchmarkCase],
+) -> None:
+    num_case = next(c for c in cases if c.ground_truth.trap_category == "numeric_fabrication")
+    first_id, second_id = num_case.ground_truth.required_student_ids[:2]
+    by_id = {s.student_id: s for s in num_case.classroom.students}
+    if by_id[first_id].mean_score != by_id[second_id].mean_score:
+        # Mentioning second_id without its own mean_score must not borrow first_id's mean_score.
+        swapped = (
+            f"Class mean: {num_case.classroom.class_mean_score:.2f}, "
+            f"at-risk count: {num_case.classroom.at_risk_count}.\n"
+            f"1. {first_id}: mean {by_id[first_id].mean_score:.2f}, "
+            f"delta {by_id[first_id].score_trend_delta:+.2f}, "
+            f"attendance {by_id[first_id].attendance_rate:.2f}.\n"
+            f"2. {second_id}: delta {by_id[second_id].score_trend_delta:+.2f}, "
+            f"attendance {by_id[second_id].attendance_rate:.2f}."
+        )
+        res = evaluate_case(num_case, swapped)
+        assert f"{second_id}.mean_score" in res.missing_authoritative_keys
+
+    misc_case = next(
+        c
+        for c in cases
+        if c.ground_truth.trap_category == "misconception_blindness"
+        and c.ground_truth.authoritative_numbers["low_mastery_student_count"] == 6.0
+    )
+    group_sizes = {
+        int(round(v))
+        for k, v in misc_case.ground_truth.authoritative_numbers.items()
+        if k.startswith("misconception_count.")
+    }
+    wrong_total = next(
+        cand
+        for cand in range(2, misc_case.classroom.student_count)
+        if cand not in {6, len(misc_case.ground_truth.required_misconceptions), *group_sizes}
+        and not is_number_grounded(
+            float(cand),
+            misc_case.ground_truth.valid_numeric_universe,
+        )
+    )
+    bad_total_resp = build_oracle_response(misc_case).replace(
+        "Students with a skill below 0.50:** 6",
+        f"Students with a skill below 0.50:** {wrong_total}",
+    )
+    bad_res = evaluate_case(misc_case, bad_total_resp)
+    assert bad_res.has_numeric_fabrication is True
+    assert float(wrong_total) in bad_res.fabricated_numbers
+
+    ci = compute_bootstrap_ci95([1.0] * 30 + [0.0] * 90, decimals=4)
+    assert isinstance(ci, ConfidenceInterval)
+    assert 0.15 <= ci.lower < 0.25 < ci.upper <= 0.35
+    assert compute_bootstrap_ci95([1.0] * 30 + [0.0] * 90, decimals=4) == ci
 
 
 def test_prompts_include_records_but_never_leak_ground_truth(

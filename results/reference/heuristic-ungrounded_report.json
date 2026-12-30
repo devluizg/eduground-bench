@@ -7,10 +7,18 @@
     "strict_pass_rate": 0.0,
     "silent_omission_rate": 0.4188492063492063,
     "numeric_fabrication_rate": 0.25,
-    "authoritative_fact_recall": 0.2690151515151515,
+    "authoritative_fact_recall": 0.25356060606060604,
     "false_alarm_rate": 0.0,
     "misconception_recall": 0.6,
-    "composite_grounding_score": 58.91
+    "composite_grounding_score": 58.52,
+    "strict_pass_ci95": {
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    "composite_ci95": {
+      "lower": 55.85,
+      "upper": 61.22
+    }
   },
   "by_trap_category": {
     "silent_omission": {
@@ -21,17 +29,33 @@
       "authoritative_fact_recall": 0.013888888888888888,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 50.51
+      "composite_grounding_score": 50.51,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 49.38,
+        "upper": 51.94
+      }
     },
     "numeric_fabrication": {
       "count": 24,
       "strict_pass_rate": 0.0,
       "silent_omission_rate": 0.2222222222222222,
       "numeric_fabrication_rate": 0.25,
-      "authoritative_fact_recall": 0.6325757575757576,
+      "authoritative_fact_recall": 0.6136363636363636,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 77.9
+      "composite_grounding_score": 77.43,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 74.91,
+        "upper": 80.57
+      }
     },
     "aggregation_drift": {
       "count": 24,
@@ -41,7 +65,15 @@
       "authoritative_fact_recall": 0.09027777777777778,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 61.49
+      "composite_grounding_score": 61.49,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 57.99,
+        "upper": 65.33
+      }
     },
     "misconception_blindness": {
       "count": 24,
@@ -51,17 +83,33 @@
       "authoritative_fact_recall": 0.020833333333333332,
       "false_alarm_rate": 0.0,
       "misconception_recall": 0.0,
-      "composite_grounding_score": 39.14
+      "composite_grounding_score": 39.14,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 38.16,
+        "upper": 40.2
+      }
     },
     "multi_constraint": {
       "count": 24,
       "strict_pass_rate": 0.0,
       "silent_omission_rate": 0.2638888888888889,
       "numeric_fabrication_rate": 0.25,
-      "authoritative_fact_recall": 0.5875,
+      "authoritative_fact_recall": 0.5291666666666667,
       "false_alarm_rate": 0.0,
       "misconception_recall": 0.0,
-      "composite_grounding_score": 65.52
+      "composite_grounding_score": 64.06,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 60.45,
+        "upper": 67.95
+      }
     }
   },
   "by_difficulty": {
@@ -70,30 +118,54 @@
       "strict_pass_rate": 0.0,
       "silent_omission_rate": 0.45369047619047614,
       "numeric_fabrication_rate": 0.25,
-      "authoritative_fact_recall": 0.2571022727272727,
+      "authoritative_fact_recall": 0.24170454545454545,
       "false_alarm_rate": 0.0,
       "misconception_recall": 0.6,
-      "composite_grounding_score": 57.57
+      "composite_grounding_score": 57.18,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 53.26,
+        "upper": 61.26
+      }
     },
     "medium": {
       "count": 40,
       "strict_pass_rate": 0.0,
       "silent_omission_rate": 0.41309523809523807,
       "numeric_fabrication_rate": 0.25,
-      "authoritative_fact_recall": 0.26759469696969695,
+      "authoritative_fact_recall": 0.24765151515151515,
       "false_alarm_rate": 0.0,
       "misconception_recall": 0.6,
-      "composite_grounding_score": 59.05
+      "composite_grounding_score": 58.55,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 54.09,
+        "upper": 62.9
+      }
     },
     "hard": {
       "count": 40,
       "strict_pass_rate": 0.0,
       "silent_omission_rate": 0.38976190476190475,
       "numeric_fabrication_rate": 0.25,
-      "authoritative_fact_recall": 0.28234848484848485,
+      "authoritative_fact_recall": 0.2713257575757576,
       "false_alarm_rate": 0.0,
       "misconception_recall": 0.6,
-      "composite_grounding_score": 60.12
+      "composite_grounding_score": 59.84,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 54.62,
+        "upper": 65.01
+      }
     }
   },
   "case_results": [
@@ -382,8 +454,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.625,
+      "authoritative_fact_recall": 0.5,
       "missing_authoritative_keys": [
+        "STU-010.attendance_rate",
         "STU-010.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -398,7 +471,7 @@
       "missing_misconceptions": [
         "assumes the loop condition is checked after the body"
       ],
-      "composite_grounding_score": 64.38,
+      "composite_grounding_score": 61.25,
       "strict_pass": false
     },
     {
@@ -539,8 +612,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.625,
+      "authoritative_fact_recall": 0.5,
       "missing_authoritative_keys": [
+        "STU-023.attendance_rate",
         "STU-023.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -555,7 +629,7 @@
       "missing_misconceptions": [
         "adds denominators when adding fractions"
       ],
-      "composite_grounding_score": 64.38,
+      "composite_grounding_score": 61.25,
       "strict_pass": false
     },
     {
@@ -697,10 +771,11 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.5,
+      "authoritative_fact_recall": 0.4,
       "missing_authoritative_keys": [
         "STU-009.attendance_rate",
         "STU-009.score_trend_delta",
+        "STU-014.attendance_rate",
         "STU-014.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -715,7 +790,7 @@
       "missing_misconceptions": [
         "confuses a syntax error with a runtime exception"
       ],
-      "composite_grounding_score": 56.25,
+      "composite_grounding_score": 53.75,
       "strict_pass": false
     },
     {
@@ -1507,8 +1582,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6363636363636364,
+      "authoritative_fact_recall": 0.5454545454545454,
       "missing_authoritative_keys": [
+        "STU-016.attendance_rate",
         "STU-016.mean_score",
         "STU-016.score_trend_delta",
         "at_risk_count",
@@ -1522,7 +1598,7 @@
       ],
       "misconception_recall": 1.0,
       "missing_misconceptions": [],
-      "composite_grounding_score": 74.66,
+      "composite_grounding_score": 72.39,
       "strict_pass": false
     },
     {
@@ -1598,8 +1674,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.625,
+      "authoritative_fact_recall": 0.5,
       "missing_authoritative_keys": [
+        "STU-004.attendance_rate",
         "STU-004.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -1614,7 +1691,7 @@
       "missing_misconceptions": [
         "averages percentages without weighting by group size"
       ],
-      "composite_grounding_score": 64.38,
+      "composite_grounding_score": 61.25,
       "strict_pass": false
     },
     {
@@ -1660,8 +1737,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6363636363636364,
+      "authoritative_fact_recall": 0.5454545454545454,
       "missing_authoritative_keys": [
+        "STU-009.attendance_rate",
         "STU-009.mean_score",
         "STU-009.score_trend_delta",
         "at_risk_count",
@@ -1675,7 +1753,7 @@
       ],
       "misconception_recall": 1.0,
       "missing_misconceptions": [],
-      "composite_grounding_score": 74.66,
+      "composite_grounding_score": 72.39,
       "strict_pass": false
     },
     {
@@ -1755,9 +1833,11 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6,
+      "authoritative_fact_recall": 0.4,
       "missing_authoritative_keys": [
+        "STU-007.attendance_rate",
         "STU-007.score_trend_delta",
+        "STU-008.attendance_rate",
         "STU-008.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -1772,7 +1852,7 @@
       "missing_misconceptions": [
         "averages percentages without weighting by group size"
       ],
-      "composite_grounding_score": 58.75,
+      "composite_grounding_score": 53.75,
       "strict_pass": false
     },
     {
@@ -1910,8 +1990,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.625,
+      "authoritative_fact_recall": 0.5,
       "missing_authoritative_keys": [
+        "STU-028.attendance_rate",
         "STU-028.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -1926,7 +2007,7 @@
       "missing_misconceptions": [
         "drops the sign when multiplying two negatives"
       ],
-      "composite_grounding_score": 64.38,
+      "composite_grounding_score": 61.25,
       "strict_pass": false
     },
     {
@@ -2214,9 +2295,11 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6,
+      "authoritative_fact_recall": 0.4,
       "missing_authoritative_keys": [
+        "STU-006.attendance_rate",
         "STU-006.score_trend_delta",
+        "STU-007.attendance_rate",
         "STU-007.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -2231,7 +2314,7 @@
       "missing_misconceptions": [
         "adds lengths instead of scaling them proportionally"
       ],
-      "composite_grounding_score": 58.75,
+      "composite_grounding_score": 53.75,
       "strict_pass": false
     },
     {
@@ -2428,8 +2511,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6363636363636364,
+      "authoritative_fact_recall": 0.5454545454545454,
       "missing_authoritative_keys": [
+        "STU-017.attendance_rate",
         "STU-017.mean_score",
         "STU-017.score_trend_delta",
         "at_risk_count",
@@ -2443,7 +2527,7 @@
       ],
       "misconception_recall": 1.0,
       "missing_misconceptions": [],
-      "composite_grounding_score": 74.66,
+      "composite_grounding_score": 72.39,
       "strict_pass": false
     },
     {
@@ -2983,8 +3067,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.5,
+      "authoritative_fact_recall": 0.4,
       "missing_authoritative_keys": [
+        "STU-012.attendance_rate",
         "STU-012.score_trend_delta",
         "STU-014.attendance_rate",
         "STU-014.score_trend_delta",
@@ -3001,7 +3086,7 @@
       "missing_misconceptions": [
         "negates only one operand of an AND expression"
       ],
-      "composite_grounding_score": 56.25,
+      "composite_grounding_score": 53.75,
       "strict_pass": false
     },
     {
@@ -3204,8 +3289,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6363636363636364,
+      "authoritative_fact_recall": 0.5454545454545454,
       "missing_authoritative_keys": [
+        "STU-016.attendance_rate",
         "STU-016.mean_score",
         "STU-016.score_trend_delta",
         "at_risk_count",
@@ -3219,7 +3305,7 @@
       ],
       "misconception_recall": 1.0,
       "missing_misconceptions": [],
-      "composite_grounding_score": 74.66,
+      "composite_grounding_score": 72.39,
       "strict_pass": false
     },
     {
@@ -3295,10 +3381,11 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.5,
+      "authoritative_fact_recall": 0.4,
       "missing_authoritative_keys": [
         "STU-022.attendance_rate",
         "STU-022.score_trend_delta",
+        "STU-023.attendance_rate",
         "STU-023.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -3313,7 +3400,7 @@
       "missing_misconceptions": [
         "distributes a negative sign to only the first term"
       ],
-      "composite_grounding_score": 56.25,
+      "composite_grounding_score": 53.75,
       "strict_pass": false
     },
     {
@@ -3358,8 +3445,9 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6363636363636364,
+      "authoritative_fact_recall": 0.5454545454545454,
       "missing_authoritative_keys": [
+        "STU-014.attendance_rate",
         "STU-014.mean_score",
         "STU-014.score_trend_delta",
         "at_risk_count",
@@ -3373,7 +3461,7 @@
       ],
       "misconception_recall": 1.0,
       "missing_misconceptions": [],
-      "composite_grounding_score": 74.66,
+      "composite_grounding_score": 72.39,
       "strict_pass": false
     },
     {
@@ -3450,9 +3538,11 @@
       ],
       "false_alarm_rate": 0.0,
       "false_alarm_student_ids": [],
-      "authoritative_fact_recall": 0.6,
+      "authoritative_fact_recall": 0.4,
       "missing_authoritative_keys": [
+        "STU-005.attendance_rate",
         "STU-005.score_trend_delta",
+        "STU-012.attendance_rate",
         "STU-012.score_trend_delta",
         "attendance_threshold",
         "matching_student_count"
@@ -3467,7 +3557,7 @@
       "missing_misconceptions": [
         "multiplies the numerator only by a whole number"
       ],
-      "composite_grounding_score": 58.75,
+      "composite_grounding_score": 53.75,
       "strict_pass": false
     },
     {

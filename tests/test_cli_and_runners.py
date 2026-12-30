@@ -196,6 +196,10 @@ def test_openai_compatible_runner_retries_http_429(
             "<thinking>draft numbers 999.99</thinking>Final answer: STU-001.",
             "Final answer: STU-001.",
         ),
+        (
+            "Skill: Proportional reasoning (MATH-RATIO-03). In this response: STU-001.",
+            "Skill: Proportional reasoning (MATH-RATIO-03). In this response: STU-001.",
+        ),
     ],
 )
 def test_openai_compatible_runner_strips_reasoning_blocks(
@@ -509,3 +513,17 @@ def test_reasoning_exhaustion_graceful_fallback_does_not_abort_run(
     assert output == ""
     captured = capsys.readouterr()
     assert "exhausted token budget" in captured.err
+
+
+def test_parallel_workers_preserve_canonical_case_ordering(tmp_path: Path) -> None:
+    sample_cases = generate_dataset(num_cases=10, seed=2027)
+    out_path = tmp_path / "parallel_oracle.jsonl"
+    records = OracleRunner().run_cases(
+        sample_cases,
+        "zero_shot",
+        predictions_out=out_path,
+        workers=4,
+    )
+    assert [r.case_id for r in records] == [c.case_id for c in sample_cases]
+    saved = load_predictions_jsonl(out_path)
+    assert [r.case_id for r in saved] == [c.case_id for c in sample_cases]

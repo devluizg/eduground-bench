@@ -10,11 +10,14 @@ from __future__ import annotations
 import json
 import re
 import sys
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import ClassVar, Literal
 
@@ -39,7 +42,7 @@ _THINK_CLOSE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 _BARE_THINK_PATTERN = re.compile(
-    r"(?:thinking|thought|reasoning).*?response",
+    r"^\s*(?:thinking|thought|reasoning).*?response",
     re.IGNORECASE | re.DOTALL,
 )
 
@@ -106,14 +109,18 @@ class BaseRunner(ABC):
         predictions_out: Path | None = None,
         resume: bool = False,
         show_progress: bool = False,
+        workers: int = 1,
     ) -> list[PredictionRecord]:
         """Run all cases, optionally resuming from an existing predictions file.
 
         When ``predictions_out`` is provided, every completed case is appended
         immediately so an interrupted run can resume without regenerating
-        already checkpointed case IDs. The returned list contains checkpointed
-        records followed by newly generated records.
+        already checkpointed case IDs. Setting ``workers > 1`` executes pending
+        cases concurrently and reorders the final records to match ``cases``.
         """
+
+        if workers < 1:
+            raise ValueError("workers must be at least 1")
 
         output_path = Path(predictions_out) if predictions_out is not None else None
         existing_records: list[PredictionRecord] = []
@@ -135,15 +142,45 @@ class BaseRunner(ABC):
             else:
                 output_path.write_text("", encoding="utf-8")
 
+        pending_cases = [case for case in cases if case.case_id not in processed_ids]
         new_records: list[PredictionRecord] = []
-        for case in cases:
-            if case.case_id in processed_ids:
-                continue
 
+        if workers == 1 or len(pending_cases) <= 1:
+            for case in pending_cases:
+                started_at = time.perf_counter()
+                response_text = self.generate(case, style)
+                latency_ms = max(0.0, (time.perf_counter() - started_at) * 1000.0)
+                record = PredictionRecord(
+                    case_id=case.case_id,
+                    model_name=self.model_name,
+                    prompt_style=style,
+                    response_text=response_text,
+                    latency_ms=latency_ms,
+                )
+
+                if output_path is not None:
+                    with output_path.open("a", encoding="utf-8", newline="\n") as handle:
+                        handle.write(record.model_dump_json())
+                        handle.write("\n")
+
+                new_records.append(record)
+                processed_ids.add(case.case_id)
+                if show_progress:
+                    print(
+                        f"[eduground] [{len(processed_ids)}/{total_cases}] "
+                        f"{case.case_id} ({latency_ms / 1000.0:.1f}s)",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+            return existing_records + new_records
+
+        lock = threading.Lock()
+
+        def _run_one(case: BenchmarkCase) -> PredictionRecord:
             started_at = time.perf_counter()
             response_text = self.generate(case, style)
             latency_ms = max(0.0, (time.perf_counter() - started_at) * 1000.0)
-            record = PredictionRecord(
+            return PredictionRecord(
                 case_id=case.case_id,
                 model_name=self.model_name,
                 prompt_style=style,
@@ -151,22 +188,30 @@ class BaseRunner(ABC):
                 latency_ms=latency_ms,
             )
 
-            if output_path is not None:
-                with output_path.open("a", encoding="utf-8", newline="\n") as handle:
-                    handle.write(record.model_dump_json())
-                    handle.write("\n")
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(_run_one, case): case for case in pending_cases}
+            for future in as_completed(futures):
+                record = future.result()
+                with lock:
+                    if output_path is not None:
+                        with output_path.open("a", encoding="utf-8", newline="\n") as handle:
+                            handle.write(record.model_dump_json())
+                            handle.write("\n")
+                    new_records.append(record)
+                    processed_ids.add(record.case_id)
+                    if show_progress:
+                        print(
+                            f"[eduground] [{len(processed_ids)}/{total_cases}] "
+                            f"{record.case_id} ({record.latency_ms / 1000.0:.1f}s)",
+                            file=sys.stderr,
+                            flush=True,
+                        )
 
-            new_records.append(record)
-            processed_ids.add(case.case_id)
-            if show_progress:
-                print(
-                    f"[eduground] [{len(processed_ids)}/{total_cases}] "
-                    f"{case.case_id} ({latency_ms / 1000.0:.1f}s)",
-                    file=sys.stderr,
-                    flush=True,
-                )
-
-        return existing_records + new_records
+        by_id = {record.case_id: record for record in (*existing_records, *new_records)}
+        ordered_records = [by_id[case.case_id] for case in cases if case.case_id in by_id]
+        if output_path is not None:
+            save_predictions_jsonl(ordered_records, output_path)
+        return ordered_records
 
 
 class OracleRunner(BaseRunner):
@@ -361,7 +406,7 @@ class OpenAICompatibleRunner(BaseRunner):
         temperature: float = 0.0,
         max_tokens: int = 4096,
         timeout_seconds: float = 120.0,
-        max_retries: int = 6,
+        max_retries: int = 8,
         retry_backoff_seconds: float = 2.0,
         reasoning_effort: ReasoningEffort = "auto",
     ) -> None:
@@ -466,9 +511,9 @@ class OpenAICompatibleRunner(BaseRunner):
                     ) from exc
                 backoff = self.retry_backoff_seconds * (2**attempt)
                 if exc.retry_after_seconds is not None:
-                    delay = min(30.0, max(backoff, exc.retry_after_seconds))
+                    delay = min(45.0, max(backoff, exc.retry_after_seconds))
                 else:
-                    delay = min(30.0, backoff)
+                    delay = min(45.0, backoff)
                 if delay > 0.0:
                     time.sleep(delay)
                 attempt += 1
@@ -523,8 +568,15 @@ class OpenAICompatibleRunner(BaseRunner):
             headers=headers,
             method="POST",
         )
+        parsed_host = (urllib.parse.urlparse(self.endpoint_url).hostname or "").lower()
+        is_loopback = parsed_host in {"127.0.0.1", "localhost", "::1"}
+        open_fn = (
+            urllib.request.build_opener(urllib.request.ProxyHandler({})).open
+            if is_loopback
+            else urllib.request.urlopen
+        )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+            with open_fn(request, timeout=self.timeout_seconds) as response:
                 raw_body = response.read().decode("utf-8")
         except urllib.error.HTTPError as exc:
             error_body = ""

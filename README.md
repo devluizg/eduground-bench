@@ -117,13 +117,13 @@ Strict pass rate is the fraction of cases meeting every condition. A suite-level
 
 ## Quickstart
 
-Install the package (Python 3.10 or newer; the only runtime dependency is Pydantic):
+Install directly from GitHub (Python 3.10 or newer; the only runtime dependency is Pydantic):
 
 ```bash
-pip install eduground
+pip install "eduground @ git+https://github.com/devluizg/eduground-bench.git"
 ```
 
-For a source checkout with the existing virtual environment:
+Or once the PyPI package index release is synced (`pip install eduground`), or from a local checkout:
 
 ```bash
 .venv/bin/pip install -e ".[dev]"
@@ -263,19 +263,20 @@ The exporter writes `docs/index.html` and `docs/leaderboard_data.json`. The site
 
 ## Leaderboard & Empirical Baseline Results
 
-The checked-in evaluation artifacts in [`results/reference/`](results/reference/) evaluate all 120 cases with the deterministic auditor across both live production LLMs (**Google `gemini-2.5-flash`** and **NVIDIA `nemotron-3.5-lightning:free`**, run in direct `zero_shot` mode with `--reasoning-effort none`) and the three deterministic reference profiles.
+The checked-in evaluation artifacts in [`results/reference/`](results/reference/) evaluate all 120 cases with the deterministic auditor (including 95% non-parametric percentile bootstrap confidence intervals over 2,000 resamples, `seed=2027`) across live production LLMs (**Google `gemini-2.5-flash`** comparing `zero_shot` vs. `grounded_checklist`, and **NVIDIA `nemotron-3.5-lightning`** in `zero_shot` mode, all with `--reasoning-effort none`) and the three deterministic reference profiles.
 
-| Rank | Model | Prompt Style | Cases | Strict Pass Rate | Composite Grounding Score | Silent Omission Rate | Numeric Fabrication Rate | Authoritative Fact Recall | False Alarm Rate | Misconception Recall |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `oracle` | `zero_shot` | 120 | 100.00% | 100.00 | 0.00% | 0.00% | 100.00% | 0.00% | 100.00% |
-| 2 | `gemini-2.5-flash` | `zero_shot` | 120 | 16.67% | 89.09 | 4.06% | 2.95% | 68.44% | 10.63% | 100.00% |
-| 3 | `nvidia/nemotron-3.5-lightning:free` | `zero_shot` | 120 | 5.83% | 81.27 | 15.56% | 3.99% | 55.30% | 18.93% | 100.00% |
-| 4 | `heuristic-top-k` | `zero_shot` | 120 | 0.00% | 63.90 | 45.19% | 0.00% | 25.84% | 0.00% | 60.00% |
-| 5 | `heuristic-ungrounded` | `zero_shot` | 120 | 0.00% | 58.91 | 41.88% | 25.00% | 26.90% | 0.00% | 60.00% |
+| Rank | Model | Prompt Style | Cases | Strict Pass Rate | Composite Grounding Score | Silent Omission Rate | Numeric Fabrication Rate | Authoritative Fact Recall | False Alarm Rate | Misconception Recall | Strict Pass 95% CI | Composite 95% CI |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `oracle` | `zero_shot` | 120 | 100.00% | 100.00 | 0.00% | 0.00% | 100.00% | 0.00% | 100.00% | [100.00%, 100.00%] | [100.00, 100.00] |
+| 2 | `gemini-2.5-flash` | `grounded_checklist` | 120 | 35.83% | 92.40 | 2.73% | 6.00% | 81.22% | 5.90% | 100.00% | [27.50%, 44.17%] | [90.89, 93.77] |
+| 3 | `gemini-2.5-flash` | `zero_shot` | 120 | 28.33% | 90.09 | 6.28% | 7.30% | 76.14% | 2.37% | 100.00% | [20.00%, 36.67%] | [88.04, 91.92] |
+| 4 | `nvidia/nemotron-3.5-lightning` | `zero_shot` | 120 | 5.83% | 80.19 | 15.56% | 7.76% | 54.40% | 18.08% | 100.00% | [1.67%, 10.00%] | [77.76, 82.50] |
+| 5 | `heuristic-top-k` | `zero_shot` | 120 | 0.00% | 63.50 | 45.19% | 0.00% | 24.22% | 0.00% | 60.00% | [0.00%, 0.00%] | [60.82, 66.24] |
+| 6 | `heuristic-ungrounded` | `zero_shot` | 120 | 0.00% | 58.52 | 41.88% | 25.00% | 25.36% | 0.00% | 60.00% | [0.00%, 0.00%] | [55.85, 61.22] |
 
 Key empirical observations on the full 120-case suite:
-- **Strict grounding remains difficult for production LLMs:** even `gemini-2.5-flash` reaches only **16.67%** strict pass overall (0.00% strict pass on `silent_omission`, `numeric_fabrication`, and `aggregation_drift`, versus 79.17% on `multi_constraint`), while `nvidia/nemotron-3.5-lightning:free` reaches **5.83%** strict pass with monotonic difficulty degradation from Easy (83.12) to Medium (81.18) to Hard (79.50).
-- **Clear separation across reference profiles:** the oracle satisfies every deterministic constraint (100.00); the truncation baseline (`heuristic-top-k`) incurs high silent omission (45.19%) without numeric fabrication; and the extrapolation baseline (`heuristic-ungrounded`) introduces measurable numeric fabrication (25.00%) and aggregation drift.
+- **Checklist prompting cuts silent student omission in half, but free-form arithmetic drift persists:** on `gemini-2.5-flash`, switching from `zero_shot` to `grounded_checklist` cuts **Silent Omission Rate by 56.5%** (`6.28%` → `2.73%`), raises `misconception_blindness` strict pass from **83.33% to 95.83%** (`100.00%` authoritative fact recall), and lifts overall strict pass from **28.33% to 35.83%**. However, strict pass remains low on tasks requiring class-wide floating-point averaging (`silent_omission` `4.17%`, `numeric_fabrication` `0.00%`, `aggregation_drift` `12.50%`), demonstrating why production learning-analytics assistants need deterministic database pre-aggregation rather than prompt rules alone.
+- **Statistically significant separation across models and reference profiles:** non-parametric 95% bootstrap CIs separate `gemini-2.5-flash` (`[88.04, 91.92]` zero-shot; `[90.89, 93.77]` checklist) from `nvidia/nemotron-3.5-lightning` (`[77.76, 82.50]`, with monotonic difficulty degradation from Easy `82.36` to Hard `78.41`), while the deterministic reference profiles cleanly isolate silent omission (`heuristic-top-k`, `45.19%` omission, `0.00%` fabrication) from numeric fabrication (`heuristic-ungrounded`, `25.00%` fabrication).
 
 ## Repository Structure
 

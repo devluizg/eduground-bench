@@ -652,7 +652,7 @@ th[aria-sort="ascending"] .sort-indicator, th[aria-sort="descending"] .sort-indi
   const sortableHeaders = Array.from(document.querySelectorAll("#leaderboard-table th[data-sort]"));
   const tbody = document.getElementById("leaderboard-body");
 
-  const makeMetricCell = (key, value) => {
+  const makeMetricCell = (key, value, ciObj) => {
     const td = document.createElement("td");
     td.className = "numeric metric-cell";
     const track = document.createElement("div");
@@ -664,6 +664,20 @@ th[aria-sort="ascending"] .sort-indicator, th[aria-sort="descending"] .sort-indi
     const label = document.createElement("span");
     label.className = "metric-value";
     label.textContent = metricDisplay(key, value);
+    if (ciObj && typeof ciObj.lower === "number" && typeof ciObj.upper === "number") {
+      const ciText = key === "composite_grounding_score"
+        ? "[" + formatScore(ciObj.lower) + ", " + formatScore(ciObj.upper) + "]"
+        : "[" + formatPercent(ciObj.lower) + ", " + formatPercent(ciObj.upper) + "]";
+      td.title = "95% Bootstrap CI: " + ciText;
+      const ciSpan = document.createElement("div");
+      ciSpan.style.fontSize = "0.72rem";
+      ciSpan.style.color = "var(--muted)";
+      ciSpan.textContent = ciText;
+      td.appendChild(track);
+      td.appendChild(label);
+      td.appendChild(ciSpan);
+      return td;
+    }
     td.appendChild(track);
     td.appendChild(label);
     return td;
@@ -730,7 +744,12 @@ th[aria-sort="ascending"] .sort-indicator, th[aria-sort="descending"] .sort-indi
         "authoritative_fact_recall",
         "false_alarm_rate",
         "misconception_recall",
-      ].forEach((key) => row.appendChild(makeMetricCell(key, entry[key])));
+      ].forEach((key) => {
+        const ciObj = key === "strict_pass_rate"
+          ? entry.strict_pass_ci95
+          : (key === "composite_grounding_score" ? entry.composite_ci95 : null);
+        row.appendChild(makeMetricCell(key, entry[key], ciObj));
+      });
       tbody.appendChild(row);
     });
     updateSortIndicators();
@@ -751,8 +770,14 @@ th[aria-sort="ascending"] .sort-indicator, th[aria-sort="descending"] .sort-indi
   });
   styleFilter.addEventListener("change", renderLeaderboard);
 
-  const modelColor = (name) => {
-    const index = models.findIndex((model) => model.model_name === name);
+  const hasMultiStyles = new Set(models.map((m) => m.prompt_style)).size > 1;
+  const modelKey = (model) => model.model_name + "::" + model.prompt_style;
+  const modelDisplayName = (model) => hasMultiStyles && model.prompt_style !== "zero_shot"
+    ? model.model_name + " (" + model.prompt_style + ")"
+    : model.model_name;
+  const modelColor = (model) => {
+    const key = modelKey(model);
+    const index = models.findIndex((m) => modelKey(m) === key);
     return palette[(index < 0 ? 0 : index) % palette.length];
   };
 
@@ -764,7 +789,7 @@ th[aria-sort="ascending"] .sort-indicator, th[aria-sort="descending"] .sort-indi
       item.className = "legend-item";
       const swatch = document.createElement("span");
       swatch.className = "legend-swatch";
-      swatch.style.background = modelColor(model.model_name);
+      swatch.style.background = modelColor(model);
       item.appendChild(swatch);
       item.appendChild(document.createTextNode(model.model_name + " · " + model.prompt_style));
       legend.appendChild(item);
@@ -790,16 +815,16 @@ th[aria-sort="ascending"] .sort-indicator, th[aria-sort="descending"] .sort-indi
         if (!metrics) return;
         const item = document.createElement("div");
         item.className = "model-bar-row";
-        item.title = model.model_name + " · " + label + " · composite " + formatScore(metrics.composite_grounding_score) + " · strict " + formatPercent(metrics.strict_pass_rate);
+        item.title = modelDisplayName(model) + " · " + label + " · composite " + formatScore(metrics.composite_grounding_score) + " · strict " + formatPercent(metrics.strict_pass_rate);
         const name = document.createElement("span");
         name.className = "model-bar-name";
-        name.textContent = model.model_name;
+        name.textContent = modelDisplayName(model);
         const track = document.createElement("div");
         track.className = "model-bar-track";
         const fill = document.createElement("div");
         fill.className = "model-bar-fill";
         fill.style.width = Math.max(0, Math.min(100, Number(metrics.composite_grounding_score))).toFixed(1) + "%";
-        fill.style.background = modelColor(model.model_name);
+        fill.style.background = modelColor(model);
         track.appendChild(fill);
         const value = document.createElement("span");
         value.className = "model-bar-value";

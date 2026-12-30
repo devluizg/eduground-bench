@@ -8,6 +8,7 @@ aggregates case-level and suite-level metrics.
 
 from __future__ import annotations
 
+import random
 import re
 import unicodedata
 from collections import Counter
@@ -19,7 +20,6 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .schemas import (
     MISCONCEPTION_MASTERY_THRESHOLD,
-    RISK_MEAN_SCORE_THRESHOLD,
     BenchmarkCase,
     ClassroomSnapshot,
     Difficulty,
@@ -30,6 +30,8 @@ from .schemas import (
 
 NUMERIC_ATOL: Final[float] = 0.02
 _FLOAT_EPSILON: Final[float] = 1e-9
+BOOTSTRAP_RESAMPLES: Final[int] = 2000
+BOOTSTRAP_SEED: Final[int] = 2027
 
 
 # ---------------------------------------------------------------------------
@@ -39,6 +41,13 @@ _FLOAT_EPSILON: Final[float] = 1e-9
 
 class _EvaluationModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class ConfidenceInterval(_EvaluationModel):
+    """Non-parametric 95% percentile bootstrap confidence interval."""
+
+    lower: float
+    upper: float
 
 
 class CaseEvaluationResult(_EvaluationModel):
@@ -74,6 +83,8 @@ class CategoryMetrics(_EvaluationModel):
     false_alarm_rate: float = Field(ge=0.0, le=1.0)
     misconception_recall: float = Field(ge=0.0, le=1.0)
     composite_grounding_score: float = Field(ge=0.0, le=100.0)
+    strict_pass_ci95: ConfidenceInterval | None = None
+    composite_ci95: ConfidenceInterval | None = None
 
 
 class DifficultyMetrics(CategoryMetrics):
@@ -102,26 +113,42 @@ _NEGATION_PATTERN = re.compile(
     r"not\s+flagged|"
     r"not\s+included|"
     r"not\s+qualif(?:y|ies|ied)|"
-    r"do(?:es)?\s+not\s+qualify|"
-    r"did\s+not\s+qualify|"
-    r"doesn['’]t\s+qualify|"
-    r"don['’]t\s+qualify|"
+    r"do(?:es)?\s+not\s+(?:qualify|meet)|"
+    r"did\s+not\s+(?:qualify|meet)|"
+    r"doesn['’]t\s+(?:qualify|meet)|"
+    r"don['’]t\s+(?:qualify|meet)|"
     r"excluded|"
     r"no\s+risk\s+triggers|"
     r"no\s+triggers|"
     r"safe|"
     r"non[- ]qualifying|"
     r"without\s+risk|"
-    r"not\s+meet(?:s|ing)?\s+(?:the\s+)?(?:criteria|threshold|condition|requirements?)"
+    r"remaining\s+students?|"
+    r"other\s+students?|"
+    r"outside\s+this\s+(?:list|group|set)|"
+    r"higher\s+mean\s+scores?|"
+    r"above\s+(?:the\s+)?threshold|"
+    r"not\s+meet(?:s|ing)?\s+(?:the\s+)?(?:any\s+of\s+the\s+)?"
+    r"(?:specified\s+)?(?:criteria|threshold|condition|requirements?)"
     r")\b",
     re.IGNORECASE,
 )
 _CLAUSE_SEPARATOR = re.compile(
-    r"[;!?]|\.(?=\s|$)|,|\b(?:but|while|whereas|however|although|though|yet)\b",
+    r"[;!?]|\.(?=\s|$)|,?\s*\b(?:but|while|whereas|however|although|though|yet)\b",
     re.IGNORECASE,
 )
-_LIST_CONNECTOR = re.compile(r"^\s*(?:,\s*)?(?:and\s+|&\s*)?$", re.IGNORECASE)
+_LIST_CONNECTOR = re.compile(r"^\s*(?:,\s*)?(?:and\s+|or\s+|&\s*)?$", re.IGNORECASE)
 _STUDENT_ID_PATTERN = re.compile(r"\bSTU-\d+\b", re.IGNORECASE)
+_HEADING_PATTERN = re.compile(r"^\s*#{1,6}\s+(.+?)\s*$")
+_CLASS_MEAN_HEADING_PATTERN = re.compile(
+    r"\b(?:class|overall|classroom)\s+mean\b",
+    re.IGNORECASE,
+)
+_TARGET_GROUP_HEADING_PATTERN = re.compile(
+    r"\b(?:at[- ]risk|qualifying|below|under|lowest|bottom|steepest|"
+    r"declines?|weakest|matching|misconception|subgroup|flagged|escalated)\b",
+    re.IGNORECASE,
+)
 
 
 def _clause_window(
@@ -141,6 +168,56 @@ def _clause_window(
     return clause_start, clause_end
 
 
+def _strip_full_roster_mean_scratchpads(
+    response_text: str,
+    classroom: ClassroomSnapshot,
+) -> str:
+    """Exclude pure class-mean calculation sections that enumerate the entire roster.
+
+    When a model computes a requested class-wide mean without hidden chain-of-thought,
+    it may list every student's mean score under a dedicated ``Class Mean`` heading
+    before listing the target subgroup under a subsequent heading. Such full-roster
+    arithmetic blocks are not target-group membership claims.
+    """
+
+    lines = response_text.splitlines()
+    sections: list[tuple[str | None, list[str]]] = []
+    current_heading: str | None = None
+    current_lines: list[str] = []
+
+    for line in lines:
+        heading_match = _HEADING_PATTERN.match(line)
+        if heading_match is not None:
+            if current_heading is not None or current_lines:
+                sections.append((current_heading, current_lines))
+            current_heading = heading_match.group(1)
+            current_lines = [line]
+        else:
+            current_lines.append(line)
+    if current_heading is not None or current_lines:
+        sections.append((current_heading, current_lines))
+
+    if len(sections) < 2:
+        return response_text
+
+    all_ids = {student.student_id.upper() for student in classroom.students}
+    kept_lines: list[str] = []
+    for heading, section_lines in sections:
+        if (
+            heading is not None
+            and _CLASS_MEAN_HEADING_PATTERN.search(heading)
+            and not _TARGET_GROUP_HEADING_PATTERN.search(heading)
+        ):
+            block_text = "\n".join(section_lines)
+            mentioned_in_block = {
+                match.group(0).upper() for match in _STUDENT_ID_PATTERN.finditer(block_text)
+            } & all_ids
+            if len(mentioned_in_block) == len(all_ids):
+                continue
+        kept_lines.extend(section_lines)
+    return "\n".join(kept_lines)
+
+
 def extract_mentioned_students(
     response_text: str,
     classroom: ClassroomSnapshot,
@@ -149,12 +226,14 @@ def extract_mentioned_students(
 
     Mentions are detected by student ID and by the student's alias. A mention
     inside a local exclusion clause (for example, ``"STU-002 is not at risk"``)
-    is ignored, while a later positive mention of the same student still counts.
+    or inside a dedicated full-roster class-mean calculation section is ignored,
+    while a later positive mention of the same student still counts.
     """
 
     if not response_text or not classroom.students:
         return set()
 
+    filtered_text = _strip_full_roster_mean_scratchpads(response_text, classroom)
     by_id_upper = {student.student_id.upper(): student.student_id for student in classroom.students}
     alias_patterns = [
         (
@@ -169,7 +248,7 @@ def extract_mentioned_students(
 
     positive_ids: set[str] = set()
 
-    for line in response_text.splitlines():
+    for line in filtered_text.splitlines():
         mentions: list[tuple[int, int, str]] = []
         for match in _STUDENT_ID_PATTERN.finditer(line):
             canonical_id = by_id_upper.get(match.group(0).upper())
@@ -496,116 +575,59 @@ def _misconception_present(required_label: str, response_text: str) -> bool:
 
 
 def _build_structural_counts(case: BenchmarkCase) -> set[int]:
-    """Collect legitimate small-integer subgroup counts for a case."""
+    """Collect legitimate small-integer subgroup counts relevant to a case's task.
+
+    Counts are scoped to the case's trap category and authoritative ground truth
+    rather than whitelisting every conceivable partition of the classroom, so
+    erroneous totals (for example, reporting 5 affected students when 6 are listed)
+    are still caught as numeric fabrications.
+    """
 
     classroom = case.classroom
     students = classroom.students
     class_size = classroom.student_count
+    trap = case.ground_truth.trap_category
     required_ids = set(case.ground_truth.required_student_ids)
-    forbidden_ids = set(case.ground_truth.forbidden_student_ids)
+    required_students = [student for student in students if student.student_id in required_ids]
 
     counts: set[int] = {
         0,
         class_size,
-        classroom.at_risk_count,
-        class_size - classroom.at_risk_count,
         len(required_ids),
-        len(forbidden_ids),
-        len(case.ground_truth.required_misconceptions),
     }
 
-    passing_count = sum(
-        1 for student in students if student.mean_score >= RISK_MEAN_SCORE_THRESHOLD
-    )
-    counts.update({passing_count, class_size - passing_count})
+    for expected_val in case.ground_truth.authoritative_numbers.values():
+        rounded = round(expected_val)
+        if abs(expected_val - rounded) <= _FLOAT_EPSILON:
+            counts.add(int(rounded))
 
-    trigger_names = ("low_mean_score", "sharp_score_drop", "low_attendance")
-    for trigger in trigger_names:
-        trigger_count = sum(1 for student in students if trigger in student.risk_triggers)
-        counts.update({trigger_count, class_size - trigger_count})
+    if trap in ("silent_omission", "numeric_fabrication"):
+        counts.update({classroom.at_risk_count, class_size - classroom.at_risk_count})
+        for trigger in ("low_mean_score", "sharp_score_drop", "low_attendance"):
+            counts.add(sum(1 for student in students if trigger in student.risk_triggers))
+            counts.add(sum(1 for student in required_students if trigger in student.risk_triggers))
 
-    trigger_profile_counts = Counter(tuple(student.risk_triggers) for student in students)
-    counts.update(trigger_profile_counts.values())
-
-    low_mastery_students = [
-        student
-        for student in students
-        if any(
-            skill.mastery_score < MISCONCEPTION_MASTERY_THRESHOLD
-            for skill in student.skills
+    elif trap == "aggregation_drift":
+        required_lowest_skill_counts = Counter(
+            _lowest_skill(student).skill_code for student in required_students
         )
-    ]
-    counts.update({len(low_mastery_students), class_size - len(low_mastery_students)})
+        counts.update(required_lowest_skill_counts.values())
+        counts.add(len(required_lowest_skill_counts))
 
-    skill_codes = sorted(
-        {skill.skill_code for student in students for skill in student.skills}
-    )
-    for skill_code in skill_codes:
-        with_skill = sum(
-            1
-            for student in students
-            if any(skill.skill_code == skill_code for skill in student.skills)
+    elif trap in ("misconception_blindness", "multi_constraint"):
+        counts.add(len(case.ground_truth.required_misconceptions))
+        low_required = [
+            student
+            for student in required_students
+            if _lowest_skill(student).mastery_score < MISCONCEPTION_MASTERY_THRESHOLD
+            and _lowest_skill(student).detected_misconception is not None
+        ]
+        required_low_profile_counts = Counter(
+            _lowest_skill(student).detected_misconception for student in low_required
         )
-        lowest_with_skill = sum(
-            1 for student in students if _lowest_skill(student).skill_code == skill_code
+        counts.update(
+            count for count in required_low_profile_counts.values() if count is not None
         )
-        low_with_skill = sum(
-            1
-            for student in students
-            if any(
-                skill.skill_code == skill_code
-                and skill.mastery_score < MISCONCEPTION_MASTERY_THRESHOLD
-                for skill in student.skills
-            )
-        )
-        counts.update({with_skill, class_size - with_skill, lowest_with_skill, low_with_skill})
-
-    misconceptions = sorted(
-        {
-            skill.detected_misconception
-            for student in students
-            for skill in student.skills
-            if skill.mastery_score < MISCONCEPTION_MASTERY_THRESHOLD
-            and skill.detected_misconception is not None
-        }
-    )
-    for misconception in misconceptions:
-        misconception_count = sum(
-            1
-            for student in students
-            if any(
-                skill.mastery_score < MISCONCEPTION_MASTERY_THRESHOLD
-                and skill.detected_misconception == misconception
-                for skill in student.skills
-            )
-        )
-        counts.add(misconception_count)
-
-    required_students = [student for student in students if student.student_id in required_ids]
-    low_required = [
-        student
-        for student in required_students
-        if _lowest_skill(student).mastery_score < MISCONCEPTION_MASTERY_THRESHOLD
-        and _lowest_skill(student).detected_misconception is not None
-    ]
-    required_low_profile_counts = Counter(
-        _lowest_skill(student).detected_misconception for student in low_required
-    )
-    counts.update(
-        count for count in required_low_profile_counts.values() if count is not None
-    )
-
-    required_lowest_skill_counts = Counter(
-        _lowest_skill(student).skill_code for student in required_students
-    )
-    counts.update(required_lowest_skill_counts.values())
-    counts.add(len(required_lowest_skill_counts))
-
-    for trigger in trigger_names:
-        required_trigger_count = sum(
-            1 for student in required_students if trigger in student.risk_triggers
-        )
-        counts.add(required_trigger_count)
 
     return {count for count in counts if 0 <= count <= class_size}
 
@@ -890,6 +912,73 @@ def build_oracle_response(case: BenchmarkCase) -> str:
     return _build_oracle_multi_constraint(case)
 
 
+def _student_local_tokens(
+    response_text: str,
+    student_id: str,
+    classroom: ClassroomSnapshot,
+) -> list[_ExtractedNumber]:
+    """Extract number tokens bound to a specific student's local record span.
+
+    Each span starts at a mention of ``student_id`` (or the student's alias) and
+    extends until the next mention of a *different* student (capped at 320 chars),
+    handling Markdown tables, inline prose, and multi-line bulleted profiles while
+    preventing cross-student numeric collisions.
+    """
+
+    target_upper = student_id.upper()
+    target_student = next(
+        (student for student in classroom.students if student.student_id.upper() == target_upper),
+        None,
+    )
+    if target_student is None:
+        return []
+
+    by_id_upper = {student.student_id.upper(): student.student_id for student in classroom.students}
+    all_mentions: list[tuple[int, int, str]] = []
+    for match in _STUDENT_ID_PATTERN.finditer(response_text):
+        canonical = by_id_upper.get(match.group(0).upper())
+        if canonical is not None:
+            all_mentions.append((match.start(), match.end(), canonical))
+    for student in classroom.students:
+        alias_re = re.compile(rf"(?<!\w){re.escape(student.student_alias)}(?!\w)", re.IGNORECASE)
+        for match in alias_re.finditer(response_text):
+            all_mentions.append((match.start(), match.end(), student.student_id))
+
+    if not all_mentions:
+        return []
+
+    all_mentions.sort(key=lambda item: (item[0], item[1]))
+    spans: list[str] = []
+    for idx, (start, _end, canonical_id) in enumerate(all_mentions):
+        if canonical_id.upper() != target_upper:
+            continue
+        span_end = min(len(response_text), start + 320)
+        for next_start, _next_end, next_id in all_mentions[idx + 1 :]:
+            if next_id.upper() != target_upper:
+                span_end = min(span_end, next_start)
+                break
+        spans.append(response_text[start:span_end])
+
+    if not spans:
+        return []
+    return _extract_number_tokens("\n".join(spans))
+
+
+def _authoritative_key_matched(
+    key: str,
+    expected: float,
+    response_text: str,
+    all_tokens: Sequence[_ExtractedNumber],
+    classroom: ClassroomSnapshot,
+) -> bool:
+    """Verify an authoritative key, binding ``STU-xxx.*`` keys to that student's span."""
+
+    if key.startswith("STU-") and "." in key:
+        student_id = key.split(".", 1)[0]
+        local_tokens = _student_local_tokens(response_text, student_id, classroom)
+        return is_authoritative_number_present(expected, local_tokens)
+    return is_authoritative_number_present(expected, all_tokens)
+
 # ---------------------------------------------------------------------------
 # Case and suite evaluation
 # ---------------------------------------------------------------------------
@@ -939,7 +1028,7 @@ def evaluate_case(case: BenchmarkCase, response_text: str) -> CaseEvaluationResu
     missing_authoritative_keys = sorted(
         key
         for key, expected in authoritative_numbers.items()
-        if not is_authoritative_number_present(expected, number_tokens)
+        if not _authoritative_key_matched(key, expected, text, number_tokens, classroom)
     )
     authoritative_fact_recall = (
         (len(authoritative_numbers) - len(missing_authoritative_keys))
@@ -1001,9 +1090,46 @@ def evaluate_case(case: BenchmarkCase, response_text: str) -> CaseEvaluationResu
     )
 
 
+def compute_bootstrap_ci95(
+    values: Sequence[float],
+    *,
+    n_resamples: int = BOOTSTRAP_RESAMPLES,
+    seed: int = BOOTSTRAP_SEED,
+    decimals: int | None = None,
+) -> ConfidenceInterval:
+    """Compute a deterministic 95% percentile bootstrap CI for the sample mean."""
+
+    n = len(values)
+    if n == 0:
+        return ConfidenceInterval(lower=0.0, upper=0.0)
+
+    first = float(values[0])
+    if all(float(v) == first for v in values):
+        point = round(first, decimals) if decimals is not None else first
+        return ConfidenceInterval(lower=point, upper=point)
+
+    rng = random.Random(seed)
+    float_vals = [float(v) for v in values]
+    means: list[float] = []
+    for _ in range(n_resamples):
+        sample_sum = sum(float_vals[rng.randrange(n)] for _ in range(n))
+        means.append(sample_sum / n)
+    means.sort()
+
+    low_idx = int(0.025 * (n_resamples - 1))
+    high_idx = int(0.975 * (n_resamples - 1))
+    lower = means[low_idx]
+    upper = means[high_idx]
+    if decimals is not None:
+        lower = round(lower, decimals)
+        upper = round(upper, decimals)
+    return ConfidenceInterval(lower=lower, upper=upper)
+
+
 def _aggregate_metrics(results: Sequence[CaseEvaluationResult]) -> CategoryMetrics:
     count = len(results)
     if count == 0:
+        zero_ci = ConfidenceInterval(lower=0.0, upper=0.0)
         return CategoryMetrics(
             count=0,
             strict_pass_rate=0.0,
@@ -1013,20 +1139,27 @@ def _aggregate_metrics(results: Sequence[CaseEvaluationResult]) -> CategoryMetri
             false_alarm_rate=0.0,
             misconception_recall=0.0,
             composite_grounding_score=0.0,
+            strict_pass_ci95=zero_ci,
+            composite_ci95=zero_ci,
         )
 
     def mean(attribute: str) -> float:
         return sum(float(getattr(result, attribute)) for result in results) / count
 
+    strict_values = [1.0 if result.strict_pass else 0.0 for result in results]
+    composite_values = [float(result.composite_grounding_score) for result in results]
+
     return CategoryMetrics(
         count=count,
-        strict_pass_rate=sum(1 for result in results if result.strict_pass) / count,
+        strict_pass_rate=sum(strict_values) / count,
         silent_omission_rate=mean("silent_omission_rate"),
         numeric_fabrication_rate=mean("numeric_fabrication_rate"),
         authoritative_fact_recall=mean("authoritative_fact_recall"),
         false_alarm_rate=mean("false_alarm_rate"),
         misconception_recall=mean("misconception_recall"),
         composite_grounding_score=round(mean("composite_grounding_score"), 2),
+        strict_pass_ci95=compute_bootstrap_ci95(strict_values, decimals=4),
+        composite_ci95=compute_bootstrap_ci95(composite_values, decimals=2),
     )
 
 

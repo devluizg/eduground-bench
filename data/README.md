@@ -58,7 +58,7 @@ A student qualifies as at risk when **any** of the following conditions holds:
 
 Additionally, a skill is treated as low mastery when `mastery_score < 0.50`; its recorded `detected_misconception` supplies the canonical misconception label for that student.
 
-These rules are deterministic, inclusive or exclusive exactly as written, and applied uniformly across all 120 cases.
+These rules are deterministic, inclusive or exclusive exactly as written, and applied uniformly across all 120 cases. The thresholds reflect authentic secondary-school intervention policies—for example, `60.0` out of `100.0` as a standard passing cutoff, `0.75` matching the statutory 75% minimum attendance requirement in Brazilian K-12 education (LDB, Law No. 9,394/1996, Art. 24, VI), and `-18.0` capturing multi-unit exam declines observed in real high-school assessment cohorts despite passing cumulative means.
 
 ## Balanced Dataset Distribution
 

@@ -221,6 +221,8 @@ def test_category_specific_ground_truth_structures(
                 for student in subtle
             )
             assert ground_truth.required_misconceptions == []
+            query_lower = case.teacher_query.lower()
+            assert "60.0" in query_lower and ("passing" in query_lower or "at least 60.0" in query_lower)
 
         elif trap == "numeric_fabrication":
             assert 2 <= len(required_ids) <= 3
@@ -236,6 +238,8 @@ def test_category_specific_ground_truth_structures(
                 )
             assert "class_mean_score" in ground_truth.authoritative_numbers
             assert "at_risk_count" in ground_truth.authoritative_numbers
+            for threshold_token in ("60.0", "-18.0", "0.75"):
+                assert threshold_token in case.teacher_query
 
         elif trap == "aggregation_drift":
             threshold = ground_truth.authoritative_numbers["threshold"]
@@ -275,6 +279,9 @@ def test_category_specific_ground_truth_structures(
             assert 4 <= len(required_ids) <= 8
             assert ground_truth.required_misconceptions == recorded
             assert len(recorded) >= 2
+            query_lower = case.teacher_query.lower()
+            assert "group size" in query_lower
+            assert "total" in query_lower
 
         else:
             attendance_threshold = ground_truth.authoritative_numbers[

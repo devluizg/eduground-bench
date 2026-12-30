@@ -22,7 +22,9 @@ dist/
 htmlcov/
 .mypy_cache/
 
-# Editors and operating systems
+# Editors, local secrets, and operating systems
+.env
+.env.*
 .vscode/
 .idea/
 .DS_Store

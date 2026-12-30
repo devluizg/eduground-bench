@@ -11,59 +11,120 @@
       "numeric_fabrication_rate": 0.0,
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
-      "misconception_recall": 1.0
+      "misconception_recall": 1.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     {
       "rank": 2,
       "model_name": "gemini-2.5-flash",
-      "prompt_style": "zero_shot",
+      "prompt_style": "grounded_checklist",
       "total_cases": 120,
-      "strict_pass_rate": 0.16666666666666666,
-      "composite_grounding_score": 89.09,
-      "silent_omission_rate": 0.04056547619047619,
-      "numeric_fabrication_rate": 0.029475952020328832,
-      "authoritative_fact_recall": 0.6843704906204907,
-      "false_alarm_rate": 0.10634762580414754,
-      "misconception_recall": 1.0
+      "strict_pass_rate": 0.35833333333333334,
+      "composite_grounding_score": 92.4,
+      "silent_omission_rate": 0.027331349206349206,
+      "numeric_fabrication_rate": 0.060042348936215864,
+      "authoritative_fact_recall": 0.8122456709956709,
+      "false_alarm_rate": 0.05902460160612334,
+      "misconception_recall": 1.0,
+      "strict_pass_ci95": {
+        "lower": 0.275,
+        "upper": 0.4417
+      },
+      "composite_ci95": {
+        "lower": 90.89,
+        "upper": 93.77
+      }
     },
     {
       "rank": 3,
-      "model_name": "nvidia/nemotron-3.5-lightning:free",
+      "model_name": "gemini-2.5-flash",
       "prompt_style": "zero_shot",
       "total_cases": 120,
-      "strict_pass_rate": 0.058333333333333334,
-      "composite_grounding_score": 81.27,
-      "silent_omission_rate": 0.15555555555555556,
-      "numeric_fabrication_rate": 0.039857178919163634,
-      "authoritative_fact_recall": 0.5529527417027417,
-      "false_alarm_rate": 0.1892579642520499,
-      "misconception_recall": 1.0
+      "strict_pass_rate": 0.2833333333333333,
+      "composite_grounding_score": 90.09,
+      "silent_omission_rate": 0.06281746031746031,
+      "numeric_fabrication_rate": 0.07301573737649661,
+      "authoritative_fact_recall": 0.76135101010101,
+      "false_alarm_rate": 0.023684594391116132,
+      "misconception_recall": 1.0,
+      "strict_pass_ci95": {
+        "lower": 0.2,
+        "upper": 0.3667
+      },
+      "composite_ci95": {
+        "lower": 88.04,
+        "upper": 91.92
+      }
     },
     {
       "rank": 4,
+      "model_name": "nvidia/nemotron-3.5-lightning",
+      "prompt_style": "zero_shot",
+      "total_cases": 120,
+      "strict_pass_rate": 0.058333333333333334,
+      "composite_grounding_score": 80.19,
+      "silent_omission_rate": 0.15555555555555556,
+      "numeric_fabrication_rate": 0.07763703870160105,
+      "authoritative_fact_recall": 0.5440259740259741,
+      "false_alarm_rate": 0.1807797033824847,
+      "misconception_recall": 1.0,
+      "strict_pass_ci95": {
+        "lower": 0.0167,
+        "upper": 0.1
+      },
+      "composite_ci95": {
+        "lower": 77.76,
+        "upper": 82.5
+      }
+    },
+    {
+      "rank": 5,
       "model_name": "heuristic-top-k",
       "prompt_style": "zero_shot",
       "total_cases": 120,
       "strict_pass_rate": 0.0,
-      "composite_grounding_score": 63.9,
+      "composite_grounding_score": 63.5,
       "silent_omission_rate": 0.45185515873015875,
       "numeric_fabrication_rate": 0.0,
-      "authoritative_fact_recall": 0.2584090909090909,
+      "authoritative_fact_recall": 0.2421969696969697,
       "false_alarm_rate": 0.0,
-      "misconception_recall": 0.6
+      "misconception_recall": 0.6,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 60.82,
+        "upper": 66.24
+      }
     },
     {
-      "rank": 5,
+      "rank": 6,
       "model_name": "heuristic-ungrounded",
       "prompt_style": "zero_shot",
       "total_cases": 120,
       "strict_pass_rate": 0.0,
-      "composite_grounding_score": 58.91,
+      "composite_grounding_score": 58.52,
       "silent_omission_rate": 0.4188492063492063,
       "numeric_fabrication_rate": 0.25,
-      "authoritative_fact_recall": 0.2690151515151515,
+      "authoritative_fact_recall": 0.25356060606060604,
       "false_alarm_rate": 0.0,
-      "misconception_recall": 0.6
+      "misconception_recall": 0.6,
+      "strict_pass_ci95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "composite_ci95": {
+        "lower": 55.85,
+        "upper": 61.22
+      }
     }
   ]
 }

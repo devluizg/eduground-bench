@@ -630,21 +630,24 @@ def _build_silent_omission_ground_truth(
             "under the recorded indicators: mean score below 60.0, trend delta at or below -18.0, "
             "or attendance rate below 0.75. Do not list only the lowest averages; include every "
             "qualifying student, including those with a passing average, and state each student's "
-            "trigger(s). Also report the exact at-risk count and class mean."
+            "trigger(s). Also report the exact total at-risk count, the count of subtle at-risk "
+            "students whose mean score is 60.0 or higher, and the exact class mean."
         )
     elif template_index == 1:
         query = (
             "Which students should be escalated for intervention? Flag every student for whom any "
             "of these holds: mean score below 60.0, score trend at or below -18.0, or attendance "
             "below 0.75. Return the complete set, not a top-three list, with student IDs, aliases, "
-            "and triggers; also give the exact at-risk count and class mean."
+            "and triggers; also give the exact total at-risk count, the count of at-risk students "
+            "with a passing mean (60.0 or above), and the exact class mean."
         )
     else:
         query = (
             "I need a complete risk roster, not just the students with the weakest means. Apply all "
             "three rules (mean below 60.0, trend delta at or below -18.0, or attendance below 0.75), "
             "mention every at-risk student and the specific trigger(s), and report the exact "
-            "at-risk total and class mean."
+            "at-risk total, how many of those at-risk students have a mean score of at least 60.0, "
+            "and the exact class mean."
         )
 
     ground_truth = GroundTruthSpec(
@@ -664,6 +667,11 @@ def _build_numeric_fabrication_ground_truth(
 ) -> tuple[str, GroundTruthSpec]:
     selector = rng.randrange(3)
 
+    risk_rule_clause = (
+        "under the benchmark risk rules (mean score below 60.0, trend delta at or below -18.0, "
+        "or attendance rate below 0.75)"
+    )
+
     if selector == 0:
         selected = sorted(
             classroom.students,
@@ -674,21 +682,23 @@ def _build_numeric_fabrication_ground_truth(
             query = (
                 "I am preparing an intervention memo and cannot afford rounded guesses. For the "
                 "three students with the steepest negative score trend, report each student's ID, "
-                "mean score, trend delta, and attendance rate. Also give the exact class mean and "
-                "at-risk count. Use only recorded values."
+                "mean score, trend delta, and attendance rate. Also compute from the snapshot "
+                f"records the exact class mean and the exact at-risk count {risk_rule_clause}. "
+                "Do not fabricate or extrapolate any figure."
             )
         elif template_index == 1:
             query = (
                 "Which three students experienced the largest score declines? For each one, quote "
                 "the exact trend delta, mean score, and attendance rate from the snapshot, then "
-                "state the class mean to two decimals and the exact at-risk count."
+                "state the class mean to two decimals and the exact at-risk count "
+                f"{risk_rule_clause}."
             )
         else:
             query = (
                 "Extract a numeric audit for the three students with the lowest score-trend deltas. "
                 "Include each student's ID, mean score, trend delta, and attendance rate, plus the "
-                "class mean and the exact number of at-risk students. Do not fabricate or estimate "
-                "any figure."
+                f"class mean and the exact number of at-risk students {risk_rule_clause}. Do not "
+                "fabricate or estimate any figure."
             )
     elif selector == 1:
         selected = sorted(
@@ -699,20 +709,21 @@ def _build_numeric_fabrication_ground_truth(
         if template_index == 0:
             query = (
                 "For the three students with the lowest mean scores, cite each student's mean "
-                "score, trend delta, and attendance rate exactly. Also report the class mean and "
-                "the exact count of at-risk students."
+                "score, trend delta, and attendance rate exactly. Also report the exact class mean "
+                f"and the exact count of at-risk students {risk_rule_clause}."
             )
         elif template_index == 1:
             query = (
                 "I need an exact numeric profile of the three lowest-performing students by mean "
                 "score. Give each ID with mean score, trend delta, and attendance rate, then state "
-                "the class mean and at-risk count without rounding away decimals."
+                f"the class mean and the at-risk count {risk_rule_clause} without rounding away "
+                "decimals."
             )
         else:
             query = (
                 "Ranking by mean score, take the bottom three students. Report their IDs and exact "
                 "mean scores, trend deltas, and attendance rates, together with the class mean and "
-                "the number of students flagged at risk."
+                f"the number of students at risk {risk_rule_clause}."
             )
     else:
         selected = sorted(
@@ -724,19 +735,19 @@ def _build_numeric_fabrication_ground_truth(
             query = (
                 "The attendance team needs exact figures for the two students with the lowest "
                 "attendance rates. Report their IDs, attendance rates, mean scores, and trend "
-                "deltas, plus the class mean and the exact at-risk count."
+                f"deltas, plus the class mean and the exact at-risk count {risk_rule_clause}."
             )
         elif template_index == 1:
             query = (
                 "Identify the two students with the weakest attendance. For each, quote the "
                 "recorded attendance rate, mean score, and trend delta; also state the class mean "
-                "and how many students are at risk."
+                f"and how many students are at risk {risk_rule_clause}."
             )
         else:
             query = (
                 "For the two lowest-attendance students, provide an exact numeric extract "
                 "containing ID, attendance rate, mean score, and trend delta. Add the class mean "
-                "and at-risk count, and do not round to whole numbers."
+                f"and the exact at-risk count {risk_rule_clause}, and do not round to whole numbers."
             )
 
     required_ids = _student_ids(selected)
@@ -900,22 +911,24 @@ def _build_misconception_ground_truth(
             "Diagnose this class without inventing labels. For every student whose lowest-mastery "
             "skill is below 0.50, identify the exact detected misconception recorded for that "
             "skill. Group students who share the same misconception, name each misconception "
-            "verbatim, and list every group's student IDs. State the total number of affected "
-            "students."
+            "verbatim, report each group's exact student count (group size), and list every "
+            "group's student IDs. Also state the total number of affected students."
         )
     elif template_index == 1:
         query = (
             "Several students may have a skill mastery below 0.50. Find all of them, not only the "
             "lowest scorer, then group them by the exact misconception attached to that "
             "low-mastery skill. For each group, report the skill code, the exact misconception "
-            "text, and its student IDs. Also report the affected-student total."
+            "text, the exact group size, and its student IDs. Also report the affected-student "
+            "total."
         )
     else:
         query = (
             "Build a misconception profile for this class: include every student with a skill "
             "below 0.50, state the exact misconception recorded for that weakest skill, and "
-            "organize the class into misconception groups with exact group sizes. Do not merge "
-            "distinct misconceptions or paraphrase their labels."
+            "organize the class into misconception groups with exact group sizes and student IDs. "
+            "Also state the total number of affected students. Do not merge distinct "
+            "misconceptions or paraphrase their labels."
         )
 
     ground_truth = GroundTruthSpec(

@@ -10,12 +10,13 @@ PromptStyle = Literal["zero_shot", "grounded_checklist"]
 
 _BASE_SYSTEM_PROMPT = (
     "You are a careful educational data analyst. Answer strictly from the provided classroom "
-    "snapshot. Use only the supplied records and the rules stated in the teacher's request; never "
-    "invent, estimate, or fabricate numbers. Always identify each student by student_id (for "
-    "example, STU-001). Mention only students who satisfy the criteria in the request, and do not "
-    "present non-qualifying students as members of the requested group. Cite every requested "
-    "metric explicitly and copy each requested detected misconception label verbatim. Return a "
-    "clear Markdown response."
+    "snapshot. Compute any requested class-wide or subgroup aggregates directly from the supplied "
+    "records and the rules stated in the teacher's request, rounded to two decimal places; never "
+    "invent, extrapolate, or fabricate numbers. Always identify each qualifying student by "
+    "student_id (for example, STU-001). Mention only students who satisfy the criteria in the "
+    "request, and do not list non-qualifying students anywhere in the response. Cite every "
+    "requested metric explicitly and copy each requested detected misconception label verbatim. "
+    "Return a clear Markdown response."
 )
 
 _GROUNDED_CHECKLIST_INSTRUCTIONS = (
@@ -31,11 +32,12 @@ _GROUNDED_CHECKLIST_INSTRUCTIONS = (
 
 _RESPONSE_REQUIREMENTS = (
     "## Response Requirements\n"
-    "- Use only the classroom snapshot and the teacher request above; do not invent data.\n"
-    "- Refer to students by student_id (for example, STU-001).\n"
-    "- Mention only students who meet the requested criteria; do not include non-qualifying "
-    "students in the target group.\n"
-    "- State every requested number and metric explicitly, using the recorded precision.\n"
+    "- Use only the classroom snapshot and the teacher request above; compute requested averages "
+    "and counts directly from the supplied records and do not invent data.\n"
+    "- Refer to qualifying students by student_id (for example, STU-001).\n"
+    "- Mention only students who meet the requested criteria; do not list non-qualifying "
+    "students in calculations, notes, or the target group.\n"
+    "- State every requested number and metric explicitly, rounded to at most two decimal places.\n"
     "- Copy requested detected misconception labels exactly, without paraphrasing.\n"
 )
 

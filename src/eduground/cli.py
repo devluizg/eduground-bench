@@ -67,12 +67,14 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument("--dataset", type=Path, default=DEFAULT_OUTPUT_PATH)
     run_parser.add_argument("--provider", choices=_PROVIDERS, required=True)
     run_parser.add_argument("--model", default=None)
+    run_parser.add_argument("--display-name", default=None)
     run_parser.add_argument("--style", choices=_STYLES, default="zero_shot")
     run_parser.add_argument("--base-url", default=None)
     run_parser.add_argument("--api-key-env", default="OPENAI_API_KEY")
     run_parser.add_argument("--temperature", type=float, default=0.0)
     run_parser.add_argument("--max-tokens", type=int, default=4096)
     run_parser.add_argument("--reasoning-effort", choices=_REASONING_EFFORTS, default="auto")
+    run_parser.add_argument("--workers", type=int, default=1)
     run_parser.add_argument("--limit", type=int, default=None)
     run_parser.add_argument("--resume", action="store_true")
     run_parser.add_argument("--predictions-out", type=Path, default=Path("results/predictions.jsonl"))
@@ -116,6 +118,32 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _resolve_api_key(env_name: str | None) -> str | None:
+    """Resolve an API key from ``os.environ`` or a local ``.env`` file."""
+
+    if not env_name:
+        return None
+    direct = os.environ.get(env_name)
+    if direct:
+        return direct
+    dotenv_path = Path(".env")
+    if dotenv_path.is_file():
+        for raw_line in dotenv_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("export "):
+                line = line[7:].strip()
+            if "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            if key.strip() == env_name:
+                cleaned = value.strip().strip("\"'")
+                if cleaned:
+                    return cleaned
+    return None
+
+
 def _create_runner(args: argparse.Namespace) -> BaseRunner:
     if args.provider == "oracle":
         return OracleRunner(args.model or "oracle")
@@ -127,7 +155,7 @@ def _create_runner(args: argparse.Namespace) -> BaseRunner:
         raise ValueError("--base-url is required for provider 'openai-compatible'")
     if not args.model:
         raise ValueError("--model is required for provider 'openai-compatible'")
-    api_key = os.environ.get(args.api_key_env) if args.api_key_env else None
+    api_key = _resolve_api_key(args.api_key_env)
     return OpenAICompatibleRunner(
         base_url=args.base_url,
         model=args.model,
@@ -209,14 +237,16 @@ def _handle_run(args: argparse.Namespace) -> int:
         predictions_out=args.predictions_out,
         resume=args.resume,
         show_progress=(args.provider == "openai-compatible"),
+        workers=args.workers,
     )
 
     records = load_predictions_jsonl(args.predictions_out)
     responses = {record.case_id: record.response_text for record in records}
+    display_name = (args.display_name or "").strip() or runner.model_name
     report = evaluate_suite(
         cases,
         responses,
-        model_name=runner.model_name,
+        model_name=display_name,
         prompt_style=style,
     )
     _write_report_files(report, args.report_json, args.report_md)

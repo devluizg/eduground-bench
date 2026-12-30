@@ -8,7 +8,13 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from .evaluator import CategoryMetrics, DifficultyMetrics, SuiteEvaluationReport
+from .evaluator import (
+    CategoryMetrics,
+    ConfidenceInterval,
+    DifficultyMetrics,
+    SuiteEvaluationReport,
+    compute_bootstrap_ci95,
+)
 
 _METRIC_COLUMNS: tuple[tuple[str, str], ...] = (
     ("Strict Pass Rate", "strict_pass_rate"),
@@ -46,11 +52,33 @@ def _metric_table(
     return lines
 
 
+def _format_rate_ci(ci: ConfidenceInterval | None) -> str:
+    if ci is None:
+        return "-"
+    return f"[{ci.lower * 100.0:.2f}%, {ci.upper * 100.0:.2f}%]"
+
+
+def _format_score_ci(ci: ConfidenceInterval | None) -> str:
+    if ci is None:
+        return "-"
+    return f"[{ci.lower:.2f}, {ci.upper:.2f}]"
+
+
 def render_report_markdown(report: SuiteEvaluationReport) -> str:
     """Render an academic-style Markdown report for one suite evaluation."""
 
     overall = report.overall
     strict_passes = round(overall.strict_pass_rate * overall.count)
+    strict_ci_text = (
+        f" (95% bootstrap CI: {_format_rate_ci(overall.strict_pass_ci95)})"
+        if overall.strict_pass_ci95 is not None
+        else ""
+    )
+    comp_ci_text = (
+        f" (95% bootstrap CI: {_format_score_ci(overall.composite_ci95)})"
+        if overall.composite_ci95 is not None
+        else ""
+    )
     lines = [
         "# EduGround-Bench Evaluation Report",
         "",
@@ -60,21 +88,25 @@ def render_report_markdown(report: SuiteEvaluationReport) -> str:
         f"- **Prompt style:** `{report.prompt_style}`",
         f"- **Cases evaluated:** {report.total_cases}",
         f"- **Strict passes:** {strict_passes}/{overall.count} "
-        f"({_format_rate(overall.strict_pass_rate)})",
-        f"- **Composite grounding score:** {overall.composite_grounding_score:.2f} / 100.00",
+        f"({_format_rate(overall.strict_pass_rate)}){strict_ci_text}",
+        f"- **Composite grounding score:** {overall.composite_grounding_score:.2f} / 100.00"
+        f"{comp_ci_text}",
         "",
         "The evaluation audits student-group recall, numeric grounding, authoritative fact "
         "recall, false alarms, and misconception coverage against deterministic ground truth. "
-        "Rates are macro-averaged over cases. The composite score weights non-omission "
-        "(30%), numeric grounding (25%), authoritative fact recall (25%), false-alarm "
-        "avoidance (10%), and misconception recall (10%).",
+        "Rates are macro-averaged over cases; 95% confidence intervals use non-parametric "
+        "percentile bootstrap (2,000 resamples, seed=2027). The composite score weights "
+        "non-omission (30%), numeric grounding (25%), authoritative fact recall (25%), "
+        "false-alarm avoidance (10%), and misconception recall (10%).",
         "",
         "## Global Metrics",
         "",
         "| Metric | Value |",
         "|---|---:|",
         f"| Strict Pass Rate | {_format_rate(overall.strict_pass_rate)} |",
+        f"| Strict Pass 95% CI | {_format_rate_ci(overall.strict_pass_ci95)} |",
         f"| Composite Grounding Score | {overall.composite_grounding_score:.2f} |",
+        f"| Composite Score 95% CI | {_format_score_ci(overall.composite_ci95)} |",
         f"| Silent Omission Rate | {_format_rate(overall.silent_omission_rate)} |",
         f"| Numeric Fabrication Rate | {_format_rate(overall.numeric_fabrication_rate)} |",
         f"| Authoritative Fact Recall | {_format_rate(overall.authoritative_fact_recall)} |",
@@ -156,6 +188,8 @@ class LeaderboardEntry(_ReportingModel):
     authoritative_fact_recall: float = Field(ge=0.0, le=1.0)
     false_alarm_rate: float = Field(ge=0.0, le=1.0)
     misconception_recall: float = Field(ge=0.0, le=1.0)
+    strict_pass_ci95: ConfidenceInterval | None = None
+    composite_ci95: ConfidenceInterval | None = None
 
 
 class LeaderboardSummary(_ReportingModel):
@@ -211,22 +245,37 @@ def build_leaderboard_summary(
             report.prompt_style,
         ),
     )
-    entries = [
-        LeaderboardEntry(
-            rank=rank,
-            model_name=report.model_name,
-            prompt_style=report.prompt_style,
-            total_cases=report.total_cases,
-            strict_pass_rate=report.overall.strict_pass_rate,
-            composite_grounding_score=report.overall.composite_grounding_score,
-            silent_omission_rate=report.overall.silent_omission_rate,
-            numeric_fabrication_rate=report.overall.numeric_fabrication_rate,
-            authoritative_fact_recall=report.overall.authoritative_fact_recall,
-            false_alarm_rate=report.overall.false_alarm_rate,
-            misconception_recall=report.overall.misconception_recall,
+    entries: list[LeaderboardEntry] = []
+    for rank, report in enumerate(ordered, start=1):
+        strict_ci = report.overall.strict_pass_ci95
+        comp_ci = report.overall.composite_ci95
+        if strict_ci is None and report.case_results:
+            strict_ci = compute_bootstrap_ci95(
+                [1.0 if r.strict_pass else 0.0 for r in report.case_results],
+                decimals=4,
+            )
+        if comp_ci is None and report.case_results:
+            comp_ci = compute_bootstrap_ci95(
+                [float(r.composite_grounding_score) for r in report.case_results],
+                decimals=2,
+            )
+        entries.append(
+            LeaderboardEntry(
+                rank=rank,
+                model_name=report.model_name,
+                prompt_style=report.prompt_style,
+                total_cases=report.total_cases,
+                strict_pass_rate=report.overall.strict_pass_rate,
+                composite_grounding_score=report.overall.composite_grounding_score,
+                silent_omission_rate=report.overall.silent_omission_rate,
+                numeric_fabrication_rate=report.overall.numeric_fabrication_rate,
+                authoritative_fact_recall=report.overall.authoritative_fact_recall,
+                false_alarm_rate=report.overall.false_alarm_rate,
+                misconception_recall=report.overall.misconception_recall,
+                strict_pass_ci95=strict_ci,
+                composite_ci95=comp_ci,
+            )
         )
-        for rank, report in enumerate(ordered, start=1)
-    ]
     return LeaderboardSummary(entries=entries)
 
 
@@ -238,13 +287,14 @@ def render_leaderboard_markdown(summary: LeaderboardSummary) -> str:
         "",
         "| Rank | Model | Prompt Style | Cases | Strict Pass Rate | "
         "Composite Grounding Score | Silent Omission Rate | Numeric Fabrication Rate | "
-        "Authoritative Fact Recall | False Alarm Rate | Misconception Recall |",
-        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "Authoritative Fact Recall | False Alarm Rate | Misconception Recall | "
+        "Strict Pass 95% CI | Composite 95% CI |",
+        "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     if not summary.entries:
         lines.append(
             "| - | _No reports available_ | - | 0 | 0.00% | 0.00 | 0.00% | 0.00% | "
-            "0.00% | 0.00% | 0.00% |"
+            "0.00% | 0.00% | 0.00% | - | - |"
         )
     else:
         for entry in summary.entries:
@@ -263,6 +313,8 @@ def render_leaderboard_markdown(summary: LeaderboardSummary) -> str:
                         _format_rate(entry.authoritative_fact_recall),
                         _format_rate(entry.false_alarm_rate),
                         _format_rate(entry.misconception_recall),
+                        _format_rate_ci(entry.strict_pass_ci95),
+                        _format_score_ci(entry.composite_ci95),
                     ]
                 )
                 + " |"

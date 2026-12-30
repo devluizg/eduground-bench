@@ -10,7 +10,15 @@
     "authoritative_fact_recall": 1.0,
     "false_alarm_rate": 0.0,
     "misconception_recall": 1.0,
-    "composite_grounding_score": 100.0
+    "composite_grounding_score": 100.0,
+    "strict_pass_ci95": {
+      "lower": 1.0,
+      "upper": 1.0
+    },
+    "composite_ci95": {
+      "lower": 100.0,
+      "upper": 100.0
+    }
   },
   "by_trap_category": {
     "silent_omission": {
@@ -21,7 +29,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     "numeric_fabrication": {
       "count": 24,
@@ -31,7 +47,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     "aggregation_drift": {
       "count": 24,
@@ -41,7 +65,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     "misconception_blindness": {
       "count": 24,
@@ -51,7 +83,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     "multi_constraint": {
       "count": 24,
@@ -61,7 +101,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     }
   },
   "by_difficulty": {
@@ -73,7 +121,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     "medium": {
       "count": 40,
@@ -83,7 +139,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     },
     "hard": {
       "count": 40,
@@ -93,7 +157,15 @@
       "authoritative_fact_recall": 1.0,
       "false_alarm_rate": 0.0,
       "misconception_recall": 1.0,
-      "composite_grounding_score": 100.0
+      "composite_grounding_score": 100.0,
+      "strict_pass_ci95": {
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "composite_ci95": {
+        "lower": 100.0,
+        "upper": 100.0
+      }
     }
   },
   "case_results": [
